@@ -1,5 +1,385 @@
 <title>Life &amp; Mixtures Hangman</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<!--
+=====================================================================
+  HOW TO TAILOR THIS GAME FOR YOUR CLASS
+  You only need to edit the two blocks below (GAME SETTINGS and WORD LIST),
+  plus the <title> line above. Do not change anything further down.
+  See "Hangman - tailoring guide.md" for step-by-step instructions.
+=====================================================================
+-->
+<script>
+/* ===================== GAME SETTINGS (edit me) ===================== */
+const GAME = {
+  title:    "Life & Mixtures Hangman",   // big heading on the page (also change <title> at the very top)
+  subtitle: "Year 7 Science",             // small line under the heading
+  groupWord: "Chapter",                   // what your word groups are called: Chapter, Topic, Unit, Week...
+  groups: [                               // one line per group. "id" must match column 1 of the word list
+    { id: "3", name: "Chapter 3", about: "Cells and classification" },
+    { id: "4", name: "Chapter 4", about: "Solutions and mixtures" },
+  ],
+  keyTermLabel: "Textbook key term",      // tag shown on words marked K in the word list
+  lives: 7,                               // wrong guesses allowed per word: any number from 3 to 7
+  saveName: "y7t4hangman",                // give each copy its own name so saved scores don't mix
+};
+</script>
+
+<!-- ===================== WORD LIST (edit me) =====================
+  One word per line:   group id | K or - | answer | clue
+    group id : must match an "id" in GAME.groups above
+    K or -   : K = textbook key term, - = other word
+    answer   : letters only; spaces, hyphens and apostrophes are allowed
+    clue     : the hint students can choose to show
+  Lines starting with # are notes and are ignored. Blank lines are fine.
+-->
+<script type="text/plain" id="wordList">
+# ---- Chapter 3 ----
+3 | K | carbon dioxide | a colourless, odourless gas produced during respiration and breathed out as waste
+3 | K | living thing | an organism that displays specific characteristics of being alive
+3 | K | mass | the amount of matter that a physical body contains
+3 | K | organism | an individual animal, plant or other living thing
+3 | K | respiration | a chemical reaction in cells that converts glucose to energy
+3 | K | stimuli | changes in the environment that cause responses in living things
+3 | - | growth | the characteristic of getting bigger and developing over time, like a tadpole becoming a frog
+3 | - | movement | the characteristic of moving part or all of itself, like a plant turning its leaves to face the sun
+3 | - | nutrition | the characteristic of taking in nutrients, like a bird eating insects
+3 | - | reproduction | the characteristic of producing new offspring
+3 | - | waste removal | the characteristic of getting rid of waste products, such as breathing out carbon dioxide
+3 | - | seven | the number of biological characteristics something must have to be called living
+3 | - | carbon | living things are made of molecules that contain this element
+3 | - | tadpole | frogs hatch from eggs as one of these and develop as they grow
+3 | - | offspring | the new young living things produced by reproduction
+3 | - | fire | needs fuel and spreads, but is non-living because it does not respond to stimuli
+3 | - | probe | a carbon dioxide _____ measures CO2 in the air to show that an animal is respiring
+3 | - | microscope | scientific equipment that shows magnified images, so we can see cells
+3 | K | classification | the process of sorting things into groups or classes
+3 | K | species | a single, specific type of living thing
+3 | K | taxonomy | the science of classifying organisms
+3 | - | taxonomist | a biologist who specialises in classifying living things
+3 | - | biologist | a scientist who studies living things
+3 | - | herbivore | an animal that eats only plants
+3 | - | carnivore | an animal that eats only meat
+3 | - | Dewey | school libraries sort books using the _____ Decimal Classification system
+3 | - | geologist | a scientist who classifies rocks as sedimentary, igneous or metamorphic
+3 | - | astronomer | a scientist who classifies objects in space by size, density and whether they give off light
+3 | - | meteorologist | a scientist who classifies layers of the atmosphere by temperature and how they affect the weather
+3 | - | chemist | a scientist who classifies substances by their physical properties and chemical reactions
+3 | - | evolved | biologists use classification to work out how species have _____ over time
+3 | K | collaboration | working cooperatively with other people to complete a task or solve a problem
+3 | K | naturalist | someone who studies nature and its history
+3 | - | Linnaeus | Swedish naturalist who proposed the classification system scientists still use, in 1753
+3 | - | taxa | the levels in the Linnaean system are called this (plural of taxon)
+3 | - | domain | the broadest, top level of the Linnaean system
+3 | - | kingdom | the level below domain, such as animals, plants or fungi
+3 | - | phylum | the Linnaean level that comes after kingdom
+3 | - | class | the Linnaean level between phylum and order, such as mammals
+3 | - | order | the Linnaean level between class and family
+3 | - | family | the Linnaean level between order and genus
+3 | - | genus | the first word of a scientific name, written with a capital letter
+3 | - | Latin | scientific names use this language or ancient Greek, because their meanings no longer change
+3 | - | italics | scientific names are printed in this slanted style, or underlined when handwritten
+3 | - | Animalia | the Linnaean kingdom that contains all animals
+3 | - | fungi | the kingdom that contains mushrooms and moulds
+3 | - | protists | kingdom of mostly single-celled eukaryotic organisms shown in the textbook's kingdom diagram
+3 | - | Eukaryota | the domain of organisms with specialised cells, which includes the rock wallaby and quokka
+3 | - | marsupial | a mammal with a pouch, such as a wallaby
+3 | - | macropod | an animal with large hind legs and a long tail, such as a kangaroo, wallaby or pademelon
+3 | - | wallaby | the brush-tailed rock _____ has the scientific name Petrogale penicillata
+3 | K | classification key | a tool to help classify an organism by identifying important characteristics such as its features and behaviours
+3 | K | dichotomous | divided into two parts
+3 | - | branching key | a classification key with two or more branches at each level to separate groups
+3 | - | exoskeleton | a skeleton on the outside of the body that is not made of bone
+3 | - | arthropod | the largest group of animals on Earth; the name means 'jointed feet'
+3 | - | insect | arthropod with 3 body parts, 6 legs and 1 pair of antennae, such as a fly
+3 | - | arachnid | arthropod with 2 body parts, 8 legs, no wings and no antennae, such as a spider
+3 | - | crustacean | arthropod with 10 legs and 2 pairs of antennae, such as a crab or prawn
+3 | - | centipede | arthropod with many segments, 1 pair of legs on each segment and a flat body
+3 | - | millipede | arthropod with many segments, 2 pairs of legs on each segment and a rounded body
+3 | - | antennae | the pairs of feelers on the heads of insects and crustaceans
+3 | - | thorax | the middle body part of an insect, between the head and the abdomen
+3 | - | abdomen | the rear body part of an insect or spider
+3 | - | cephalothorax | the joined head and chest body part of an arachnid
+3 | - | scorpion | arachnid with a barbed stinger to inject venom
+3 | - | dragonfly | insect with 2 pairs of wings in the textbook's dichotomous key
+3 | K | invertebrate | an organism without a backbone or spinal cord
+3 | K | vertebrate | an organism with a backbone or spinal cord
+3 | - | vertebrae | the oddly shaped bones that make up a backbone
+3 | - | backbone | another name for the spine
+3 | - | Chordata | the phylum that all vertebrates belong to; they have a cord along their back
+3 | - | nerve cord | runs inside the backbone and sends and receives information between body parts
+3 | - | fish | vertebrate class with slimy scales and fins, such as salmon
+3 | - | amphibian | vertebrate class with naked skin that lays eggs in water, such as a frog
+3 | - | reptile | vertebrate class with dry scales that lays leathery eggs, such as a crocodile
+3 | - | bird | vertebrate class with feathers that lays hard-shelled eggs, such as a kookaburra
+3 | - | mammal | vertebrate class with hair or fur that produces its own heat
+3 | - | scales | fish have slimy ones, reptiles have dry ones, and birds have them on their feet
+3 | - | feathers | the body covering of birds
+3 | - | fossils | these show that vertebrates have existed for at least 518 million years
+3 | - | whale | the blue _____ is the largest vertebrate in the world, weighing up to 140 tonnes
+3 | - | cnidarian | invertebrate with a soft body and one opening, such as a jellyfish or coral
+3 | - | annelid | segmented worm with a round cross-section that lives on land, such as an earthworm
+3 | - | nematode | unsegmented roundworm that often lives in another organism, such as heartworm
+3 | - | mollusc | shelled invertebrate, such as a snail, clam or oyster
+3 | - | echinoderm | invertebrate with body parts arranged around a central point and many 'feet', such as a sea star
+3 | - | sponge | a poriferan: a collection of cells with one opening
+3 | - | jellyfish | a cnidarian that floats in the sea and stings
+3 | - | earthworm | the annelid used in the textbook's classification keys
+3 | K | angiosperm | a plant that produces seeds in fruit or flowers
+3 | K | bryophyte | a plant that does not contain vascular tissue
+3 | K | gymnosperm | a plant that produces seeds in cones
+3 | K | spore | a tiny part of some plants that is used to reproduce
+3 | K | structure | the construction and arrangement of tissues, parts or organs
+3 | K | tissue | a group of cells with a similar structure and function
+3 | K | tracheophyte | a plant that contains vascular tissue
+3 | K | vascular tissue | tiny tubes that transport water, sugars and minerals through a plant and support it
+3 | - | moss | a bryophyte that grows as a soft covering on rocks and soil
+3 | - | liverwort | a non-vascular plant, like moss
+3 | - | fern | a vascular plant that has no seeds and reproduces with spores
+3 | - | seeds | small grains with hard outer coatings that contain what a plant needs to reproduce
+3 | - | cones | gymnosperms such as pines produce their naked seeds in these
+3 | - | flowers | angiosperms produce their seeds in these or in fruits
+3 | - | fruit | an orange tree makes its seeds inside this
+3 | - | pine | the Norfolk Island _____ is a gymnosperm
+3 | - | kangaroo paw | Australian native angiosperm that produces seeds in its flowers
+3 | - | wattle | an Australian flowering plant (angiosperm), like eucalypts
+3 | - | starch | glucose made in leaves can be converted to this and stored
+3 | - | fertilisation | spores need water for this to happen
+3 | - | roots | water moves from the soil into these, then the stem and leaves
+3 | - | Plantae | the kingdom that has almost 400 000 species, including ferns and mosses
+3 | K | adaptation | a feature that an organism is born with that helps it to survive in its environment
+3 | K | ecosystem | a community of living and non-living things interacting with one another and their environment
+3 | K | habitat | the place where an animal or a plant naturally lives
+3 | - | structural | type of adaptation that is a physical feature, like a platypus's waterproof fur
+3 | - | physiological | type of adaptation that is a process in the body, like a kangaroo pausing its pregnancy
+3 | - | behavioural | type of adaptation that is something an animal does, like a musk lorikeet nesting in a tree
+3 | - | wombat | runs to its burrow and stops suddenly, so a chasing predator hurts its jaw on its tough tailbone
+3 | - | platypus | its thick, brown, waterproof fur lets it hunt in cold rivers
+3 | - | koala | its digestive system lets it eat waxy, toxic eucalyptus leaves without getting sick
+3 | - | joey | a pregnant kangaroo can pause the development of this if food is scarce
+3 | - | hormones | chemicals in the body that control physiological adaptations, like the kangaroo's pregnancy pause
+3 | - | burrow | a wombat's underground home
+3 | - | predator | an animal that hunts and chases other animals for food
+3 | - | lorikeet | the musk _____ nests in eucalyptus trees as a behavioural adaptation
+3 | - | drought | the waxy coating on eucalyptus leaves keeps moisture in, helping the tree survive this
+3 | K | Ancestors | the people we are descended from
+3 | K | spirits | supernatural beings that many First Nations Peoples believe exist, often connected with Dreaming stories
+3 | - | Dhuwa | one of the two halves of the Yolŋu classification system, which includes the kingfisher
+3 | - | Yirritja | one of the two halves of the Yolŋu classification system, which includes the stingray
+3 | - | canoe | stringybarks, swamp she-oaks and mulga are grouped as these trees because of how their bark was used
+3 | - | edible | one factor First Nations Peoples use to classify living things: can it be eaten?
+3 | - | venomous | one factor First Nations Peoples use to classify animals: can it inject poison?
+3 | - | Arnhem Land | the Yolŋu People live in the north-east of this region
+3 | - | Dreaming | spirits are often connected with these stories
+3 | - | stringybark | a canoe tree with thick bark, classified as Yirritja by the Yolŋu
+3 | K | cell | the smallest functional unit of an organism
+3 | K | hypothesis | a suggested explanation or prediction of a scientific problem that can be tested with an investigation
+3 | K | scientific theory | an explanation of a natural phenomenon supported by evidence and the results of repeated tests
+3 | - | cell theory | the idea that all living things are made of cells, which come from existing cells
+3 | - | Hooke | English scientist who first identified cells in 1665 while looking at cork
+3 | - | cork | Robert Hooke first saw cells in the bark of this tree
+3 | - | monks | cells were named after the tiny rooms these people sleep in
+3 | - | ostrich | the largest single cell is an unfertilised egg of this bird
+3 | - | light microscope | the most common microscope in school labs; it shines light through a thin slice of tissue
+3 | - | specialised | the human body has many types of these cells, which all have different roles
+3 | - | bacterium | a single cell that is a complete but very simple organism
+3 | - | onion | thin layers of this vegetable are often used to view plant cells under a microscope
+3 | K | cell membrane | a thin, flexible layer that controls which substances enter and leave, like an envelope around a letter
+3 | K | cell wall | a stiff layer around a plant cell, outside its membrane, that supports it
+3 | K | chloroplast | a small organelle in a plant cell that makes food for the plant
+3 | K | cytoplasm | a jelly-like fluid inside a cell
+3 | K | DNA | the genetic information inside a body's cells
+3 | K | nucleus | the control centre of a cell; contains DNA
+3 | K | organelle | a structure within a cell
+3 | - | prokaryotic | the simple type of cell that bacteria have, with no nucleus
+3 | - | eukaryotic | the complex type of cell, with a nucleus, found in animals, plants and fungi
+3 | - | stain | a chemical used to colour parts of cells so they are easier to see under a microscope
+3 | - | mushroom | a fungus whose cells have a nucleus, cytoplasm and membrane but no chloroplasts
+3 | K | aerobic respiration | turning glucose into energy using oxygen, releasing carbon dioxide and water
+3 | K | anaerobic respiration | how living things produce energy without oxygen
+3 | K | chlorophyll | the green pigment in plant cells that absorbs sunlight and enables photosynthesis
+3 | K | glucose | a type of sugar that is the energy source for cells
+3 | K | mitochondria | the organelles where respiration happens
+3 | K | photosynthesis | the reaction powered by sunlight in plants that converts carbon dioxide and water into sugar and oxygen
+3 | K | stomata | pores on the surface of a leaf; the site of gas exchange in plants
+3 | - | chemical energy | the only type of energy that cells can use, which comes from glucose
+3 | - | powerhouse | mitochondria are called the _____ of the cell
+3 | - | pigment | a coloured substance; chlorophyll is a green one
+3 | - | sunlight | plants need this to power photosynthesis
+3 | - | gills | fish take in oxygen from water through these
+3 | - | lungs | mammals take in oxygen from the air through these
+3 | K | differentiate | to change to have a particular function
+3 | K | multicellular | consisting of many specialised cells that form tissues and organs, which together make one organism
+3 | K | organ | a structure made up of two or more tissues that has a specific function
+3 | K | unicellular | consisting of one cell that carries out all the functions itself
+3 | - | xylem | plant cell that transports water from the roots to the stem and leaves
+3 | - | phloem | plant cell that transports sugar around the plant
+3 | - | palisade | plant cell that contains chlorophyll to carry out photosynthesis
+3 | - | epidermal | this type of cell forms a protective outer layer (skin)
+3 | - | nerve cell | human cell that transmits messages around the body
+3 | - | red blood cell | human cell that transports oxygen and nutrients around the body
+3 | - | organ system | the level of organisation between organ and organism
+3 | - | myocardium | the muscular layer of tissue in the heart
+3 | - | cardiac | _____ muscle cells make up the tissue of the heart
+3 | - | heart | an organ with a muscular layer called the myocardium
+3 | - | electron microscope | has much higher magnification than a light microscope, so it shows organelles
+3 | K | nocturnal | active during the night
+3 | - | quokka | small nocturnal marsupial with the scientific name Setonix brachyurus
+3 | - | Rottnest Island | about 10 000 quokkas live on this island in Western Australia
+3 | - | Setonix | the genus name of the quokka
+3 | - | Diprotodontia | the order the quokka belongs to
+3 | - | Macropodidae | the family the quokka, kangaroos and wallabies belong to
+3 | - | Mammalia | the Linnaean class for animals with hair that give birth to live young
+
+# ---- Chapter 4 ----
+4 | K | matter | anything that has mass and takes up space
+4 | K | particle | a very small amount of matter
+4 | - | solid | state of matter with a fixed shape and a fixed volume
+4 | - | liquid | state of matter with a fixed volume that takes the shape of its container
+4 | - | gas | state of matter with no fixed shape or volume that spreads out to fill its container
+4 | - | vibrate | what the particles in a solid constantly do while staying in place
+4 | K | compress | squash something into a smaller space
+4 | K | volume | the amount of space an object takes up
+4 | - | vapour | water _____ is the gaseous state of water
+4 | K | atom | tiny particle that makes up all matter, made of protons, neutrons and electrons
+4 | K | molecule | a unit made up of two or more atoms chemically bonded to each other
+4 | K | theory | particle _____ is a model that says all matter is made of tiny moving particles with space between them
+4 | - | energy | adding heat _____ to matter makes its particles move more and spread apart
+4 | K | melt | change state from solid to liquid
+4 | K | freeze | change state from liquid to solid
+4 | K | evaporate | change state from liquid to gas
+4 | K | condense | change state from gas to liquid
+4 | K | sublimation | changing state directly from solid to gas
+4 | K | deposition | changing state directly from gas to solid
+4 | - | ice | dry _____ is solid carbon dioxide, which must be stored at minus 79 degrees Celsius
+4 | - | expansion | bridges have _____ joints so the metal has room to expand in hot weather
+4 | K | density | how heavy something is for its size, found by dividing mass by volume
+4 | K | mass | the amount of matter that an object contains
+4 | - | float | what an object does in water if it is less dense than water
+4 | - | sink | what an object does in water if it is denser than water
+4 | K | buoyancy | the upward force that opposes the downward force of gravity on an object in a liquid or gas
+4 | - | upthrust | another name for the upward push of a liquid on an object placed in it
+4 | - | gravity | the downward force that pulls an object placed in water
+4 | K | tension | surface _____ creates a skin-like layer where water molecules at the surface are strongly attracted to each other
+4 | - | cohesive | strong _____ (bonding) forces make water particles stick together
+4 | - | capillary | _____ action is water moving up narrow spaces against gravity, like in a straw or a plant's vessels
+4 | - | strider | a water _____ is an insect that can walk on water because of surface tension
+4 | - | detergents | soaps and _____ reduce the surface tension of water to help remove dirt and oil
+4 | - | insulator | the layer of air trapped under ice on a frozen lake acts as an _____ that helps aquatic life survive winter
+4 | K | formula | the density _____ is written as rho = m / V
+4 | - | balance | an electronic _____ is used in the laboratory to measure mass
+4 | - | cylinder | a measuring _____ is used in the laboratory to measure the volume of a liquid
+4 | - | cubic | density is measured in grams per _____ centimetre
+4 | - | millilitre | unit of volume for liquids, written as mL
+4 | K | solute | a substance that is dissolved by a solvent
+4 | K | solvent | a substance that a solute dissolves in, usually a liquid
+4 | K | solution | a mixture made up of a solvent and a solute
+4 | K | dissolve | when particles separate and spread out in another substance so that they seem to disappear
+4 | K | soluble | able to dissolve
+4 | K | insoluble | does not dissolve
+4 | - | transparent | see-through, which all solutions are
+4 | - | colourless | solutions can be coloured or _____, but they are always see-through
+4 | - | cordial | sweet liquid that dissolves in water to make a drink
+4 | - | fizzy | carbon dioxide dissolved in soft drinks makes them this
+4 | K | concentration | the amount of a dissolved solute in a defined amount of solvent
+4 | - | litre | scientists usually record concentration in grams per _____
+4 | - | percentage | the concentration of a liquid in a liquid can be given as a _____ volume per volume (%v/v)
+4 | - | triangle | a formula _____ lets you cover up the value you want to find to see whether to multiply or divide
+4 | K | aqueous | containing water, describing any solution where water is the solvent
+4 | K | universal | water is called the _____ solvent because it dissolves more substances than any other liquid
+4 | K | solubility | the amount of solute that will dissolve in a solvent
+4 | - | temperature | the warmer the water, the more solute it can dissolve, so solubility depends on this
+4 | - | uranium | element that some Australian mines remove from underground rocks by pumping in acidic water
+4 | - | minerals | iron, zinc and calcium are found in rocks and soil as these, and water dissolves them so plants can absorb them
+4 | - | oxygen | dissolved _____ in rivers, lakes and oceans is vital to fish
+4 | - | blood | this body fluid is mostly water and carries dissolved nutrients around the body
+4 | - | sweat | we lose water and dissolved minerals in this when we exercise hard
+4 | K | concentrated | when a solution has a large amount of solute in a certain volume
+4 | K | dilute | when a solution has a small amount of solute in a certain volume
+4 | K | saturated | a solution that cannot dissolve any more solute
+4 | K | point | the saturation _____ is when a solution has dissolved the maximum amount of solute
+4 | K | supersaturated | when a solution holds more solute than it normally could, made by heating it then cooling it slowly
+4 | - | honey | a supersaturated solution of sugars made by bees fanning water out of it with their wings
+4 | - | permanganate | potassium _____ makes a purple solution that gets darker as it becomes more concentrated
+4 | K | element | a substance made of only one type of atom
+4 | K | compound | a substance containing atoms of two or more elements chemically bonded together in a fixed ratio
+4 | K | mixture | two or more substances combined that can be physically separated
+4 | - | pure | a _____ substance contains only one type of particle
+4 | - | impure | an _____ substance is made of two or more substances that can be separated
+4 | K | bond | a chemical _____ is a force that holds atoms together
+4 | - | ratio | the atoms in a compound are always present in a fixed _____
+4 | K | lattice | a three-dimensional shape made of a repeating pattern of atoms, like in table salt
+4 | - | gold | one of the few elements found in its elemental form in nature, symbol Au
+4 | - | chloride | sodium _____ is the chemical name for table salt
+4 | - | hydrogen | each water molecule has two atoms of this element bonded to one oxygen atom
+4 | K | homogeneous | a mixture with an even (uniform) composition throughout
+4 | K | heterogeneous | a mixture with an uneven (non-uniform) composition
+4 | K | suspension | a mixture of large insoluble particles that eventually settle, like the inside of a snow globe
+4 | K | colloid | a mixture of tiny insoluble particles that never settle, like milk
+4 | - | Tyndall | the _____ effect is when particles in a colloid or suspension scatter a beam of light
+4 | K | centrifugation | a technique for separating the components of a mixture on the basis of their different densities
+4 | - | centrifuge | machine that spins a mixture at high speed so the denser parts move to the bottom
+4 | - | plasma | the liquid part of blood, making up about 55% of it
+4 | - | platelets | white blood cells and _____ form a thin layer between the plasma and red blood cells after spinning
+4 | K | chromatography | paper _____ is a technique that separates the components of a mixture based on their solubilities
+4 | - | dyes | coloured substances, such as those in inks, often separated by paper chromatography
+4 | - | forensic | _____ scientists use chromatography to match pen inks and compare fibre samples
+4 | K | filtration | the process of separating solid particles from a liquid by using a filter
+4 | K | filtrate | the liquid that passes through a filter
+4 | K | residue | the solid that does not pass through a filter
+4 | - | strainer | a kitchen tool used to filter tea leaves out of a cup of tea
+4 | K | decant | to carefully pour off the liquid from a mixture, leaving the sediment behind
+4 | K | sediment | the solid that settles to the bottom of a liquid in a mixture
+4 | K | immiscible | cannot be mixed, like oil and water
+4 | - | funnel | a separating _____ has a tap at the bottom to separate two liquids that form layers
+4 | - | cheese | decanting is used when making this dairy food, as the leftover milk is skimmed off
+4 | K | evaporation | the separation of a solid from a solution by heating to remove the liquid
+4 | - | basin | an evaporating _____ is an open container used to heat a solution so the water evaporates faster
+4 | K | crystallisation | the separation of a solution by evaporating the solvent, leaving behind solute crystals
+4 | K | distillation | the separation of liquids with different boiling points by heating
+4 | K | condenser | a glass tube cooled by water that cools a gas to become a liquid
+4 | K | condensation | the cooling of a gas to become a liquid
+4 | - | distillate | the condensed liquid collected at the end of a distillation
+4 | - | boiling | distillation can separate water and alcohol because they have different _____ points
+4 | - | burner | a Bunsen _____ is used to heat the flask in a laboratory distillation
+4 | - | desalination | a process that removes salt from seawater to make fresh water
+4 | - | perfume | many scents for this product are collected by distillation
+4 | K | coolamon | a shallow wooden dish traditionally used by First Nations Peoples to carry water and food and to winnow seeds
+4 | K | picking | hand _____ is a simple way of separating objects, like choosing young gum leaves for tea
+4 | - | eucalyptus | First Nations Peoples have brewed the leaves of this tree as a medicine for coughs and colds
+4 | K | sieving | using a sieve to separate larger particles from smaller particles
+4 | K | winnowing | separating a mixture of seeds and husks by blowing air through the mixture
+4 | - | husks | light, inedible seed coverings blown away by the wind during winnowing
+4 | K | yandying | separating less dense particles from denser ones by gently shaking a coolamon
+4 | - | chaff | seed coverings that can be separated from seeds by yandying
+4 | - | Pilbara | region of Western Australia where yandying has been used, even to separate tin from soil
+4 | K | leach | to remove soluble substances by the action of water passing through the material
+4 | K | toxin | a poisonous substance produced by a living thing
+4 | - | cycad | plant with toxic seeds that must be leached in running water before they can be eaten
+4 | - | purification | killing bacteria and removing harmful substances to make water safe to drink
+4 | - | screening | treatment step where mesh screens remove large objects such as twigs and leaves
+4 | - | flocculation | treatment step where a chemical makes small floating particles clump together
+4 | - | alum | chemical added to cloudy water to make tiny floating particles clump together
+4 | - | floc | the clumps of particles that form when alum is added to cloudy water
+4 | - | sedimentation | treatment step where heavy clumps settle to the bottom of a tank
+4 | - | sludge | thick sediment collected from the bottom of water and sewage treatment tanks
+4 | - | fluoride | chemical added to drinking water to help prevent tooth decay
+4 | - | chlorine | chemical added to water to kill harmful organisms such as bacteria
+4 | - | aeration | treatment step where air or oxygen is added to water or sewage
+4 | K | sewage | semi-liquid human waste
+4 | K | sewerage | a system of pipes that carry sewage
+4 | K | disinfection | a method of destroying bacteria, often using special light or chlorine
+4 | - | ultraviolet | _____ light is used in the final treatment stage to kill harmful bacteria
+4 | - | bacteria | microorganisms that break down sewage, but harmful ones must be killed before water is safe
+4 | - | osmosis | reverse _____ pushes recycled water through very fine membranes to purify it
+4 | K | crude | _____ oil has not been separated into usable petroleum products
+4 | - | spill | an oil _____ is the accidental release of crude oil into the environment
+4 | K | slick | an oil _____ is a thin layer of oil on the surface of water
+4 | - | rig | an oil _____ is used to drill crude oil from reservoirs under the ocean
+4 | - | tanker | a massive ship that transports oil
+4 | - | booms | floating barriers used to contain oil on the surface of the water
+4 | - | skimmers | devices that scoop or suck oil from the surface of the water
+4 | - | sorbent | _____ booms soak up only oil, a bit like a disposable nappy
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
 <style>
@@ -43,6 +423,9 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,3.2vw,2rem)
 .btn.primary:hover{background:var(--leaf-dark)}
 .btn.report{background:var(--water);border-color:var(--water);color:var(--panel)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.danger{background:var(--miss);border-color:var(--miss);color:var(--panel)}
+.resetbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:var(--miss-soft);border-radius:12px;padding:10px 12px}
+.resetbar span{flex:1 1 240px;font-weight:600}
 .game{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:16px;align-items:start}
 @media (max-width:760px){.game{grid-template-columns:minmax(0,1fr)}}
 .bench{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -130,15 +513,21 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,3.2vw,2rem)
 <div class="wrap">
   <header>
     <div class="brand">
-      <h1>Life &amp; Mixtures Hangman</h1>
-      <div class="sub" id="subtitle">Year 7 Science · Chapter 3 and Chapter 4 words</div>
+      <h1 id="gameTitle">Hangman</h1>
+      <div class="sub" id="subtitle"></div>
     </div>
     <div class="hbtns">
       <span class="tally" id="tally" aria-live="polite">Solved <b>0</b> of 0</span>
       <button class="btn report" id="repBtn" type="button">Report card</button>
       <button class="btn" id="setBtn" type="button">Change words</button>
+      <button class="btn" id="hdrReset" type="button">Reset</button>
     </div>
   </header>
+  <div class="resetbar" id="resetBar" hidden>
+    <span>Reset clears this report card and starts a fresh round of words. Are you sure?</span>
+    <button class="btn" id="hdrResetNo" type="button">Cancel</button>
+    <button class="btn primary danger" id="hdrResetYes" type="button">Yes, reset</button>
+  </div>
 
   <main class="game">
     <section class="bench" aria-label="Seedling: lives left">
@@ -180,22 +569,19 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,3.2vw,2rem)
 <div class="ov" id="setOv" hidden>
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="setH">
     <h2 id="setH">Choose your words</h2>
-    <div class="opts">
-      <h3>Chapter</h3>
-      <div class="seg" id="segCh">
-        <button type="button" data-v="3" id="ch3">Chapter 3<small>Cells and classification</small></button>
-        <button type="button" data-v="4" id="ch4">Chapter 4<small>Solutions and mixtures</small></button>
-        <button type="button" data-v="b" id="chb">Both chapters<small>Everything mixed together</small></button>
-      </div>
+    <div class="opts" id="optCh">
+      <h3 id="segChH">Chapter</h3>
+      <div class="seg" id="segCh"></div>
     </div>
-    <div class="opts">
+    <div class="opts" id="optSet">
       <h3>Word list</h3>
       <div class="seg" id="segSet">
-        <button type="button" data-v="k" id="setk">Textbook key terms<small>Only the words in the key terms boxes</small></button>
+        <button type="button" data-v="k" id="setk"><span id="setkName">Key terms</span><small>Only the words marked K in the word list</small></button>
         <button type="button" data-v="a" id="seta">All words<small>Key terms plus other important words</small></button>
       </div>
     </div>
     <p class="empty" id="setCount"></p>
+    <p class="empty" id="setWarn" hidden></p>
     <div class="row">
       <button class="btn" id="setCancel" type="button">Cancel</button>
       <button class="btn primary" id="setGo" type="button">Start</button>
@@ -236,10 +622,25 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,3.2vw,2rem)
 </div>
 
 <script>
-const WORDS = [{"w":"carbon dioxide","c":"a colourless, odourless gas produced during respiration and breathed out as waste","ch":3,"k":1},{"w":"living thing","c":"an organism that displays specific characteristics of being alive","ch":3,"k":1},{"w":"mass","c":"the amount of matter that a physical body contains","ch":3,"k":1},{"w":"organism","c":"an individual animal, plant or other living thing","ch":3,"k":1},{"w":"respiration","c":"a chemical reaction in cells that converts glucose to energy","ch":3,"k":1},{"w":"stimuli","c":"changes in the environment that cause responses in living things","ch":3,"k":1},{"w":"growth","c":"the characteristic of getting bigger and developing over time, like a tadpole becoming a frog","ch":3,"k":0},{"w":"movement","c":"the characteristic of moving part or all of itself, like a plant turning its leaves to face the sun","ch":3,"k":0},{"w":"nutrition","c":"the characteristic of taking in nutrients, like a bird eating insects","ch":3,"k":0},{"w":"reproduction","c":"the characteristic of producing new offspring","ch":3,"k":0},{"w":"waste removal","c":"the characteristic of getting rid of waste products, such as breathing out carbon dioxide","ch":3,"k":0},{"w":"seven","c":"the number of biological characteristics something must have to be called living","ch":3,"k":0},{"w":"carbon","c":"living things are made of molecules that contain this element","ch":3,"k":0},{"w":"tadpole","c":"frogs hatch from eggs as one of these and develop as they grow","ch":3,"k":0},{"w":"offspring","c":"the new young living things produced by reproduction","ch":3,"k":0},{"w":"fire","c":"needs fuel and spreads, but is non-living because it does not respond to stimuli","ch":3,"k":0},{"w":"probe","c":"a carbon dioxide _____ measures CO2 in the air to show that an animal is respiring","ch":3,"k":0},{"w":"microscope","c":"scientific equipment that shows magnified images, so we can see cells","ch":3,"k":0},{"w":"classification","c":"the process of sorting things into groups or classes","ch":3,"k":1},{"w":"species","c":"a single, specific type of living thing","ch":3,"k":1},{"w":"taxonomy","c":"the science of classifying organisms","ch":3,"k":1},{"w":"taxonomist","c":"a biologist who specialises in classifying living things","ch":3,"k":0},{"w":"biologist","c":"a scientist who studies living things","ch":3,"k":0},{"w":"herbivore","c":"an animal that eats only plants","ch":3,"k":0},{"w":"carnivore","c":"an animal that eats only meat","ch":3,"k":0},{"w":"Dewey","c":"school libraries sort books using the _____ Decimal Classification system","ch":3,"k":0},{"w":"geologist","c":"a scientist who classifies rocks as sedimentary, igneous or metamorphic","ch":3,"k":0},{"w":"astronomer","c":"a scientist who classifies objects in space by size, density and whether they give off light","ch":3,"k":0},{"w":"meteorologist","c":"a scientist who classifies layers of the atmosphere by temperature and how they affect the weather","ch":3,"k":0},{"w":"chemist","c":"a scientist who classifies substances by their physical properties and chemical reactions","ch":3,"k":0},{"w":"evolved","c":"biologists use classification to work out how species have _____ over time","ch":3,"k":0},{"w":"collaboration","c":"working cooperatively with other people to complete a task or solve a problem","ch":3,"k":1},{"w":"naturalist","c":"someone who studies nature and its history","ch":3,"k":1},{"w":"Linnaeus","c":"Swedish naturalist who proposed the classification system scientists still use, in 1753","ch":3,"k":0},{"w":"taxa","c":"the levels in the Linnaean system are called this (plural of taxon)","ch":3,"k":0},{"w":"domain","c":"the broadest, top level of the Linnaean system","ch":3,"k":0},{"w":"kingdom","c":"the level below domain, such as animals, plants or fungi","ch":3,"k":0},{"w":"phylum","c":"the Linnaean level that comes after kingdom","ch":3,"k":0},{"w":"class","c":"the Linnaean level between phylum and order, such as mammals","ch":3,"k":0},{"w":"order","c":"the Linnaean level between class and family","ch":3,"k":0},{"w":"family","c":"the Linnaean level between order and genus","ch":3,"k":0},{"w":"genus","c":"the first word of a scientific name, written with a capital letter","ch":3,"k":0},{"w":"Latin","c":"scientific names use this language or ancient Greek, because their meanings no longer change","ch":3,"k":0},{"w":"italics","c":"scientific names are printed in this slanted style, or underlined when handwritten","ch":3,"k":0},{"w":"Animalia","c":"the Linnaean kingdom that contains all animals","ch":3,"k":0},{"w":"fungi","c":"the kingdom that contains mushrooms and moulds","ch":3,"k":0},{"w":"protists","c":"kingdom of mostly single-celled eukaryotic organisms shown in the textbook's kingdom diagram","ch":3,"k":0},{"w":"Eukaryota","c":"the domain of organisms with specialised cells, which includes the rock wallaby and quokka","ch":3,"k":0},{"w":"marsupial","c":"a mammal with a pouch, such as a wallaby","ch":3,"k":0},{"w":"macropod","c":"an animal with large hind legs and a long tail, such as a kangaroo, wallaby or pademelon","ch":3,"k":0},{"w":"wallaby","c":"the brush-tailed rock _____ has the scientific name Petrogale penicillata","ch":3,"k":0},{"w":"classification key","c":"a tool to help classify an organism by identifying important characteristics such as its features and behaviours","ch":3,"k":1},{"w":"dichotomous","c":"divided into two parts","ch":3,"k":1},{"w":"branching key","c":"a classification key with two or more branches at each level to separate groups","ch":3,"k":0},{"w":"exoskeleton","c":"a skeleton on the outside of the body that is not made of bone","ch":3,"k":0},{"w":"arthropod","c":"the largest group of animals on Earth; the name means 'jointed feet'","ch":3,"k":0},{"w":"insect","c":"arthropod with 3 body parts, 6 legs and 1 pair of antennae, such as a fly","ch":3,"k":0},{"w":"arachnid","c":"arthropod with 2 body parts, 8 legs, no wings and no antennae, such as a spider","ch":3,"k":0},{"w":"crustacean","c":"arthropod with 10 legs and 2 pairs of antennae, such as a crab or prawn","ch":3,"k":0},{"w":"centipede","c":"arthropod with many segments, 1 pair of legs on each segment and a flat body","ch":3,"k":0},{"w":"millipede","c":"arthropod with many segments, 2 pairs of legs on each segment and a rounded body","ch":3,"k":0},{"w":"antennae","c":"the pairs of feelers on the heads of insects and crustaceans","ch":3,"k":0},{"w":"thorax","c":"the middle body part of an insect, between the head and the abdomen","ch":3,"k":0},{"w":"abdomen","c":"the rear body part of an insect or spider","ch":3,"k":0},{"w":"cephalothorax","c":"the joined head and chest body part of an arachnid","ch":3,"k":0},{"w":"scorpion","c":"arachnid with a barbed stinger to inject venom","ch":3,"k":0},{"w":"dragonfly","c":"insect with 2 pairs of wings in the textbook's dichotomous key","ch":3,"k":0},{"w":"invertebrate","c":"an organism without a backbone or spinal cord","ch":3,"k":1},{"w":"vertebrate","c":"an organism with a backbone or spinal cord","ch":3,"k":1},{"w":"vertebrae","c":"the oddly shaped bones that make up a backbone","ch":3,"k":0},{"w":"backbone","c":"another name for the spine","ch":3,"k":0},{"w":"Chordata","c":"the phylum that all vertebrates belong to; they have a cord along their back","ch":3,"k":0},{"w":"nerve cord","c":"runs inside the backbone and sends and receives information between body parts","ch":3,"k":0},{"w":"fish","c":"vertebrate class with slimy scales and fins, such as salmon","ch":3,"k":0},{"w":"amphibian","c":"vertebrate class with naked skin that lays eggs in water, such as a frog","ch":3,"k":0},{"w":"reptile","c":"vertebrate class with dry scales that lays leathery eggs, such as a crocodile","ch":3,"k":0},{"w":"bird","c":"vertebrate class with feathers that lays hard-shelled eggs, such as a kookaburra","ch":3,"k":0},{"w":"mammal","c":"vertebrate class with hair or fur that produces its own heat","ch":3,"k":0},{"w":"scales","c":"fish have slimy ones, reptiles have dry ones, and birds have them on their feet","ch":3,"k":0},{"w":"feathers","c":"the body covering of birds","ch":3,"k":0},{"w":"fossils","c":"these show that vertebrates have existed for at least 518 million years","ch":3,"k":0},{"w":"whale","c":"the blue _____ is the largest vertebrate in the world, weighing up to 140 tonnes","ch":3,"k":0},{"w":"cnidarian","c":"invertebrate with a soft body and one opening, such as a jellyfish or coral","ch":3,"k":0},{"w":"annelid","c":"segmented worm with a round cross-section that lives on land, such as an earthworm","ch":3,"k":0},{"w":"nematode","c":"unsegmented roundworm that often lives in another organism, such as heartworm","ch":3,"k":0},{"w":"mollusc","c":"shelled invertebrate, such as a snail, clam or oyster","ch":3,"k":0},{"w":"echinoderm","c":"invertebrate with body parts arranged around a central point and many 'feet', such as a sea star","ch":3,"k":0},{"w":"sponge","c":"a poriferan: a collection of cells with one opening","ch":3,"k":0},{"w":"jellyfish","c":"a cnidarian that floats in the sea and stings","ch":3,"k":0},{"w":"earthworm","c":"the annelid used in the textbook's classification keys","ch":3,"k":0},{"w":"angiosperm","c":"a plant that produces seeds in fruit or flowers","ch":3,"k":1},{"w":"bryophyte","c":"a plant that does not contain vascular tissue","ch":3,"k":1},{"w":"gymnosperm","c":"a plant that produces seeds in cones","ch":3,"k":1},{"w":"spore","c":"a tiny part of some plants that is used to reproduce","ch":3,"k":1},{"w":"structure","c":"the construction and arrangement of tissues, parts or organs","ch":3,"k":1},{"w":"tissue","c":"a group of cells with a similar structure and function","ch":3,"k":1},{"w":"tracheophyte","c":"a plant that contains vascular tissue","ch":3,"k":1},{"w":"vascular tissue","c":"tiny tubes that transport water, sugars and minerals through a plant and support it","ch":3,"k":1},{"w":"moss","c":"a bryophyte that grows as a soft covering on rocks and soil","ch":3,"k":0},{"w":"liverwort","c":"a non-vascular plant, like moss","ch":3,"k":0},{"w":"fern","c":"a vascular plant that has no seeds and reproduces with spores","ch":3,"k":0},{"w":"seeds","c":"small grains with hard outer coatings that contain what a plant needs to reproduce","ch":3,"k":0},{"w":"cones","c":"gymnosperms such as pines produce their naked seeds in these","ch":3,"k":0},{"w":"flowers","c":"angiosperms produce their seeds in these or in fruits","ch":3,"k":0},{"w":"fruit","c":"an orange tree makes its seeds inside this","ch":3,"k":0},{"w":"pine","c":"the Norfolk Island _____ is a gymnosperm","ch":3,"k":0},{"w":"kangaroo paw","c":"Australian native angiosperm that produces seeds in its flowers","ch":3,"k":0},{"w":"wattle","c":"an Australian flowering plant (angiosperm), like eucalypts","ch":3,"k":0},{"w":"starch","c":"glucose made in leaves can be converted to this and stored","ch":3,"k":0},{"w":"fertilisation","c":"spores need water for this to happen","ch":3,"k":0},{"w":"roots","c":"water moves from the soil into these, then the stem and leaves","ch":3,"k":0},{"w":"Plantae","c":"the kingdom that has almost 400 000 species, including ferns and mosses","ch":3,"k":0},{"w":"adaptation","c":"a feature that an organism is born with that helps it to survive in its environment","ch":3,"k":1},{"w":"ecosystem","c":"a community of living and non-living things interacting with one another and their environment","ch":3,"k":1},{"w":"habitat","c":"the place where an animal or a plant naturally lives","ch":3,"k":1},{"w":"structural","c":"type of adaptation that is a physical feature, like a platypus's waterproof fur","ch":3,"k":0},{"w":"physiological","c":"type of adaptation that is a process in the body, like a kangaroo pausing its pregnancy","ch":3,"k":0},{"w":"behavioural","c":"type of adaptation that is something an animal does, like a musk lorikeet nesting in a tree","ch":3,"k":0},{"w":"wombat","c":"runs to its burrow and stops suddenly, so a chasing predator hurts its jaw on its tough tailbone","ch":3,"k":0},{"w":"platypus","c":"its thick, brown, waterproof fur lets it hunt in cold rivers","ch":3,"k":0},{"w":"koala","c":"its digestive system lets it eat waxy, toxic eucalyptus leaves without getting sick","ch":3,"k":0},{"w":"joey","c":"a pregnant kangaroo can pause the development of this if food is scarce","ch":3,"k":0},{"w":"hormones","c":"chemicals in the body that control physiological adaptations, like the kangaroo's pregnancy pause","ch":3,"k":0},{"w":"burrow","c":"a wombat's underground home","ch":3,"k":0},{"w":"predator","c":"an animal that hunts and chases other animals for food","ch":3,"k":0},{"w":"lorikeet","c":"the musk _____ nests in eucalyptus trees as a behavioural adaptation","ch":3,"k":0},{"w":"drought","c":"the waxy coating on eucalyptus leaves keeps moisture in, helping the tree survive this","ch":3,"k":0},{"w":"Ancestors","c":"the people we are descended from","ch":3,"k":1},{"w":"spirits","c":"supernatural beings that many First Nations Peoples believe exist, often connected with Dreaming stories","ch":3,"k":1},{"w":"Dhuwa","c":"one of the two halves of the Yolŋu classification system, which includes the kingfisher","ch":3,"k":0},{"w":"Yirritja","c":"one of the two halves of the Yolŋu classification system, which includes the stingray","ch":3,"k":0},{"w":"canoe","c":"stringybarks, swamp she-oaks and mulga are grouped as these trees because of how their bark was used","ch":3,"k":0},{"w":"edible","c":"one factor First Nations Peoples use to classify living things: can it be eaten?","ch":3,"k":0},{"w":"venomous","c":"one factor First Nations Peoples use to classify animals: can it inject poison?","ch":3,"k":0},{"w":"Arnhem Land","c":"the Yolŋu People live in the north-east of this region","ch":3,"k":0},{"w":"Dreaming","c":"spirits are often connected with these stories","ch":3,"k":0},{"w":"stringybark","c":"a canoe tree with thick bark, classified as Yirritja by the Yolŋu","ch":3,"k":0},{"w":"cell","c":"the smallest functional unit of an organism","ch":3,"k":1},{"w":"hypothesis","c":"a suggested explanation or prediction of a scientific problem that can be tested with an investigation","ch":3,"k":1},{"w":"scientific theory","c":"an explanation of a natural phenomenon supported by evidence and the results of repeated tests","ch":3,"k":1},{"w":"cell theory","c":"the idea that all living things are made of cells, which come from existing cells","ch":3,"k":0},{"w":"Hooke","c":"English scientist who first identified cells in 1665 while looking at cork","ch":3,"k":0},{"w":"cork","c":"Robert Hooke first saw cells in the bark of this tree","ch":3,"k":0},{"w":"monks","c":"cells were named after the tiny rooms these people sleep in","ch":3,"k":0},{"w":"ostrich","c":"the largest single cell is an unfertilised egg of this bird","ch":3,"k":0},{"w":"light microscope","c":"the most common microscope in school labs; it shines light through a thin slice of tissue","ch":3,"k":0},{"w":"specialised","c":"the human body has many types of these cells, which all have different roles","ch":3,"k":0},{"w":"bacterium","c":"a single cell that is a complete but very simple organism","ch":3,"k":0},{"w":"onion","c":"thin layers of this vegetable are often used to view plant cells under a microscope","ch":3,"k":0},{"w":"cell membrane","c":"a thin, flexible layer that controls which substances enter and leave, like an envelope around a letter","ch":3,"k":1},{"w":"cell wall","c":"a stiff layer around a plant cell, outside its membrane, that supports it","ch":3,"k":1},{"w":"chloroplast","c":"a small organelle in a plant cell that makes food for the plant","ch":3,"k":1},{"w":"cytoplasm","c":"a jelly-like fluid inside a cell","ch":3,"k":1},{"w":"DNA","c":"the genetic information inside a body's cells","ch":3,"k":1},{"w":"nucleus","c":"the control centre of a cell; contains DNA","ch":3,"k":1},{"w":"organelle","c":"a structure within a cell","ch":3,"k":1},{"w":"prokaryotic","c":"the simple type of cell that bacteria have, with no nucleus","ch":3,"k":0},{"w":"eukaryotic","c":"the complex type of cell, with a nucleus, found in animals, plants and fungi","ch":3,"k":0},{"w":"stain","c":"a chemical used to colour parts of cells so they are easier to see under a microscope","ch":3,"k":0},{"w":"mushroom","c":"a fungus whose cells have a nucleus, cytoplasm and membrane but no chloroplasts","ch":3,"k":0},{"w":"aerobic respiration","c":"turning glucose into energy using oxygen, releasing carbon dioxide and water","ch":3,"k":1},{"w":"anaerobic respiration","c":"how living things produce energy without oxygen","ch":3,"k":1},{"w":"chlorophyll","c":"the green pigment in plant cells that absorbs sunlight and enables photosynthesis","ch":3,"k":1},{"w":"glucose","c":"a type of sugar that is the energy source for cells","ch":3,"k":1},{"w":"mitochondria","c":"the organelles where respiration happens","ch":3,"k":1},{"w":"photosynthesis","c":"the reaction powered by sunlight in plants that converts carbon dioxide and water into sugar and oxygen","ch":3,"k":1},{"w":"stomata","c":"pores on the surface of a leaf; the site of gas exchange in plants","ch":3,"k":1},{"w":"chemical energy","c":"the only type of energy that cells can use, which comes from glucose","ch":3,"k":0},{"w":"powerhouse","c":"mitochondria are called the _____ of the cell","ch":3,"k":0},{"w":"pigment","c":"a coloured substance; chlorophyll is a green one","ch":3,"k":0},{"w":"sunlight","c":"plants need this to power photosynthesis","ch":3,"k":0},{"w":"gills","c":"fish take in oxygen from water through these","ch":3,"k":0},{"w":"lungs","c":"mammals take in oxygen from the air through these","ch":3,"k":0},{"w":"differentiate","c":"to change to have a particular function","ch":3,"k":1},{"w":"multicellular","c":"consisting of many specialised cells that form tissues and organs, which together make one organism","ch":3,"k":1},{"w":"organ","c":"a structure made up of two or more tissues that has a specific function","ch":3,"k":1},{"w":"unicellular","c":"consisting of one cell that carries out all the functions itself","ch":3,"k":1},{"w":"xylem","c":"plant cell that transports water from the roots to the stem and leaves","ch":3,"k":0},{"w":"phloem","c":"plant cell that transports sugar around the plant","ch":3,"k":0},{"w":"palisade","c":"plant cell that contains chlorophyll to carry out photosynthesis","ch":3,"k":0},{"w":"epidermal","c":"this type of cell forms a protective outer layer (skin)","ch":3,"k":0},{"w":"nerve cell","c":"human cell that transmits messages around the body","ch":3,"k":0},{"w":"red blood cell","c":"human cell that transports oxygen and nutrients around the body","ch":3,"k":0},{"w":"organ system","c":"the level of organisation between organ and organism","ch":3,"k":0},{"w":"myocardium","c":"the muscular layer of tissue in the heart","ch":3,"k":0},{"w":"cardiac","c":"_____ muscle cells make up the tissue of the heart","ch":3,"k":0},{"w":"heart","c":"an organ with a muscular layer called the myocardium","ch":3,"k":0},{"w":"electron microscope","c":"has much higher magnification than a light microscope, so it shows organelles","ch":3,"k":0},{"w":"nocturnal","c":"active during the night","ch":3,"k":1},{"w":"quokka","c":"small nocturnal marsupial with the scientific name Setonix brachyurus","ch":3,"k":0},{"w":"Rottnest Island","c":"about 10 000 quokkas live on this island in Western Australia","ch":3,"k":0},{"w":"Setonix","c":"the genus name of the quokka","ch":3,"k":0},{"w":"Diprotodontia","c":"the order the quokka belongs to","ch":3,"k":0},{"w":"Macropodidae","c":"the family the quokka, kangaroos and wallabies belong to","ch":3,"k":0},{"w":"Mammalia","c":"the Linnaean class for animals with hair that give birth to live young","ch":3,"k":0},{"w":"matter","c":"anything that has mass and takes up space","ch":4,"k":1},{"w":"particle","c":"a very small amount of matter","ch":4,"k":1},{"w":"solid","c":"state of matter with a fixed shape and a fixed volume","ch":4,"k":0},{"w":"liquid","c":"state of matter with a fixed volume that takes the shape of its container","ch":4,"k":0},{"w":"gas","c":"state of matter with no fixed shape or volume that spreads out to fill its container","ch":4,"k":0},{"w":"vibrate","c":"what the particles in a solid constantly do while staying in place","ch":4,"k":0},{"w":"compress","c":"squash something into a smaller space","ch":4,"k":1},{"w":"volume","c":"the amount of space an object takes up","ch":4,"k":1},{"w":"vapour","c":"water _____ is the gaseous state of water","ch":4,"k":0},{"w":"atom","c":"tiny particle that makes up all matter, made of protons, neutrons and electrons","ch":4,"k":1},{"w":"molecule","c":"a unit made up of two or more atoms chemically bonded to each other","ch":4,"k":1},{"w":"theory","c":"particle _____ is a model that says all matter is made of tiny moving particles with space between them","ch":4,"k":1},{"w":"energy","c":"adding heat _____ to matter makes its particles move more and spread apart","ch":4,"k":0},{"w":"melt","c":"change state from solid to liquid","ch":4,"k":1},{"w":"freeze","c":"change state from liquid to solid","ch":4,"k":1},{"w":"evaporate","c":"change state from liquid to gas","ch":4,"k":1},{"w":"condense","c":"change state from gas to liquid","ch":4,"k":1},{"w":"sublimation","c":"changing state directly from solid to gas","ch":4,"k":1},{"w":"deposition","c":"changing state directly from gas to solid","ch":4,"k":1},{"w":"ice","c":"dry _____ is solid carbon dioxide, which must be stored at minus 79 degrees Celsius","ch":4,"k":0},{"w":"expansion","c":"bridges have _____ joints so the metal has room to expand in hot weather","ch":4,"k":0},{"w":"density","c":"how heavy something is for its size, found by dividing mass by volume","ch":4,"k":1},{"w":"mass","c":"the amount of matter that an object contains","ch":4,"k":1},{"w":"float","c":"what an object does in water if it is less dense than water","ch":4,"k":0},{"w":"sink","c":"what an object does in water if it is denser than water","ch":4,"k":0},{"w":"buoyancy","c":"the upward force that opposes the downward force of gravity on an object in a liquid or gas","ch":4,"k":1},{"w":"upthrust","c":"another name for the upward push of a liquid on an object placed in it","ch":4,"k":0},{"w":"gravity","c":"the downward force that pulls an object placed in water","ch":4,"k":0},{"w":"tension","c":"surface _____ creates a skin-like layer where water molecules at the surface are strongly attracted to each other","ch":4,"k":1},{"w":"cohesive","c":"strong _____ (bonding) forces make water particles stick together","ch":4,"k":0},{"w":"capillary","c":"_____ action is water moving up narrow spaces against gravity, like in a straw or a plant's vessels","ch":4,"k":0},{"w":"strider","c":"a water _____ is an insect that can walk on water because of surface tension","ch":4,"k":0},{"w":"detergents","c":"soaps and _____ reduce the surface tension of water to help remove dirt and oil","ch":4,"k":0},{"w":"insulator","c":"the layer of air trapped under ice on a frozen lake acts as an _____ that helps aquatic life survive winter","ch":4,"k":0},{"w":"formula","c":"the density _____ is written as rho = m / V","ch":4,"k":1},{"w":"balance","c":"an electronic _____ is used in the laboratory to measure mass","ch":4,"k":0},{"w":"cylinder","c":"a measuring _____ is used in the laboratory to measure the volume of a liquid","ch":4,"k":0},{"w":"cubic","c":"density is measured in grams per _____ centimetre","ch":4,"k":0},{"w":"millilitre","c":"unit of volume for liquids, written as mL","ch":4,"k":0},{"w":"solute","c":"a substance that is dissolved by a solvent","ch":4,"k":1},{"w":"solvent","c":"a substance that a solute dissolves in, usually a liquid","ch":4,"k":1},{"w":"solution","c":"a mixture made up of a solvent and a solute","ch":4,"k":1},{"w":"dissolve","c":"when particles separate and spread out in another substance so that they seem to disappear","ch":4,"k":1},{"w":"soluble","c":"able to dissolve","ch":4,"k":1},{"w":"insoluble","c":"does not dissolve","ch":4,"k":1},{"w":"transparent","c":"see-through, which all solutions are","ch":4,"k":0},{"w":"colourless","c":"solutions can be coloured or _____, but they are always see-through","ch":4,"k":0},{"w":"cordial","c":"sweet liquid that dissolves in water to make a drink","ch":4,"k":0},{"w":"fizzy","c":"carbon dioxide dissolved in soft drinks makes them this","ch":4,"k":0},{"w":"concentration","c":"the amount of a dissolved solute in a defined amount of solvent","ch":4,"k":1},{"w":"litre","c":"scientists usually record concentration in grams per _____","ch":4,"k":0},{"w":"percentage","c":"the concentration of a liquid in a liquid can be given as a _____ volume per volume (%v/v)","ch":4,"k":0},{"w":"triangle","c":"a formula _____ lets you cover up the value you want to find to see whether to multiply or divide","ch":4,"k":0},{"w":"aqueous","c":"containing water, describing any solution where water is the solvent","ch":4,"k":1},{"w":"universal","c":"water is called the _____ solvent because it dissolves more substances than any other liquid","ch":4,"k":1},{"w":"solubility","c":"the amount of solute that will dissolve in a solvent","ch":4,"k":1},{"w":"temperature","c":"the warmer the water, the more solute it can dissolve, so solubility depends on this","ch":4,"k":0},{"w":"uranium","c":"element that some Australian mines remove from underground rocks by pumping in acidic water","ch":4,"k":0},{"w":"minerals","c":"iron, zinc and calcium are found in rocks and soil as these, and water dissolves them so plants can absorb them","ch":4,"k":0},{"w":"oxygen","c":"dissolved _____ in rivers, lakes and oceans is vital to fish","ch":4,"k":0},{"w":"blood","c":"this body fluid is mostly water and carries dissolved nutrients around the body","ch":4,"k":0},{"w":"sweat","c":"we lose water and dissolved minerals in this when we exercise hard","ch":4,"k":0},{"w":"concentrated","c":"when a solution has a large amount of solute in a certain volume","ch":4,"k":1},{"w":"dilute","c":"when a solution has a small amount of solute in a certain volume","ch":4,"k":1},{"w":"saturated","c":"a solution that cannot dissolve any more solute","ch":4,"k":1},{"w":"point","c":"the saturation _____ is when a solution has dissolved the maximum amount of solute","ch":4,"k":1},{"w":"supersaturated","c":"when a solution holds more solute than it normally could, made by heating it then cooling it slowly","ch":4,"k":1},{"w":"honey","c":"a supersaturated solution of sugars made by bees fanning water out of it with their wings","ch":4,"k":0},{"w":"permanganate","c":"potassium _____ makes a purple solution that gets darker as it becomes more concentrated","ch":4,"k":0},{"w":"element","c":"a substance made of only one type of atom","ch":4,"k":1},{"w":"compound","c":"a substance containing atoms of two or more elements chemically bonded together in a fixed ratio","ch":4,"k":1},{"w":"mixture","c":"two or more substances combined that can be physically separated","ch":4,"k":1},{"w":"pure","c":"a _____ substance contains only one type of particle","ch":4,"k":0},{"w":"impure","c":"an _____ substance is made of two or more substances that can be separated","ch":4,"k":0},{"w":"bond","c":"a chemical _____ is a force that holds atoms together","ch":4,"k":1},{"w":"ratio","c":"the atoms in a compound are always present in a fixed _____","ch":4,"k":0},{"w":"lattice","c":"a three-dimensional shape made of a repeating pattern of atoms, like in table salt","ch":4,"k":1},{"w":"gold","c":"one of the few elements found in its elemental form in nature, symbol Au","ch":4,"k":0},{"w":"chloride","c":"sodium _____ is the chemical name for table salt","ch":4,"k":0},{"w":"hydrogen","c":"each water molecule has two atoms of this element bonded to one oxygen atom","ch":4,"k":0},{"w":"homogeneous","c":"a mixture with an even (uniform) composition throughout","ch":4,"k":1},{"w":"heterogeneous","c":"a mixture with an uneven (non-uniform) composition","ch":4,"k":1},{"w":"suspension","c":"a mixture of large insoluble particles that eventually settle, like the inside of a snow globe","ch":4,"k":1},{"w":"colloid","c":"a mixture of tiny insoluble particles that never settle, like milk","ch":4,"k":1},{"w":"Tyndall","c":"the _____ effect is when particles in a colloid or suspension scatter a beam of light","ch":4,"k":0},{"w":"centrifugation","c":"a technique for separating the components of a mixture on the basis of their different densities","ch":4,"k":1},{"w":"centrifuge","c":"machine that spins a mixture at high speed so the denser parts move to the bottom","ch":4,"k":0},{"w":"plasma","c":"the liquid part of blood, making up about 55% of it","ch":4,"k":0},{"w":"platelets","c":"white blood cells and _____ form a thin layer between the plasma and red blood cells after spinning","ch":4,"k":0},{"w":"chromatography","c":"paper _____ is a technique that separates the components of a mixture based on their solubilities","ch":4,"k":1},{"w":"dyes","c":"coloured substances, such as those in inks, often separated by paper chromatography","ch":4,"k":0},{"w":"forensic","c":"_____ scientists use chromatography to match pen inks and compare fibre samples","ch":4,"k":0},{"w":"filtration","c":"the process of separating solid particles from a liquid by using a filter","ch":4,"k":1},{"w":"filtrate","c":"the liquid that passes through a filter","ch":4,"k":1},{"w":"residue","c":"the solid that does not pass through a filter","ch":4,"k":1},{"w":"strainer","c":"a kitchen tool used to filter tea leaves out of a cup of tea","ch":4,"k":0},{"w":"decant","c":"to carefully pour off the liquid from a mixture, leaving the sediment behind","ch":4,"k":1},{"w":"sediment","c":"the solid that settles to the bottom of a liquid in a mixture","ch":4,"k":1},{"w":"immiscible","c":"cannot be mixed, like oil and water","ch":4,"k":1},{"w":"funnel","c":"a separating _____ has a tap at the bottom to separate two liquids that form layers","ch":4,"k":0},{"w":"cheese","c":"decanting is used when making this dairy food, as the leftover milk is skimmed off","ch":4,"k":0},{"w":"evaporation","c":"the separation of a solid from a solution by heating to remove the liquid","ch":4,"k":1},{"w":"basin","c":"an evaporating _____ is an open container used to heat a solution so the water evaporates faster","ch":4,"k":0},{"w":"crystallisation","c":"the separation of a solution by evaporating the solvent, leaving behind solute crystals","ch":4,"k":1},{"w":"distillation","c":"the separation of liquids with different boiling points by heating","ch":4,"k":1},{"w":"condenser","c":"a glass tube cooled by water that cools a gas to become a liquid","ch":4,"k":1},{"w":"condensation","c":"the cooling of a gas to become a liquid","ch":4,"k":1},{"w":"distillate","c":"the condensed liquid collected at the end of a distillation","ch":4,"k":0},{"w":"boiling","c":"distillation can separate water and alcohol because they have different _____ points","ch":4,"k":0},{"w":"burner","c":"a Bunsen _____ is used to heat the flask in a laboratory distillation","ch":4,"k":0},{"w":"desalination","c":"a process that removes salt from seawater to make fresh water","ch":4,"k":0},{"w":"perfume","c":"many scents for this product are collected by distillation","ch":4,"k":0},{"w":"coolamon","c":"a shallow wooden dish traditionally used by First Nations Peoples to carry water and food and to winnow seeds","ch":4,"k":1},{"w":"picking","c":"hand _____ is a simple way of separating objects, like choosing young gum leaves for tea","ch":4,"k":1},{"w":"eucalyptus","c":"First Nations Peoples have brewed the leaves of this tree as a medicine for coughs and colds","ch":4,"k":0},{"w":"sieving","c":"using a sieve to separate larger particles from smaller particles","ch":4,"k":1},{"w":"winnowing","c":"separating a mixture of seeds and husks by blowing air through the mixture","ch":4,"k":1},{"w":"husks","c":"light, inedible seed coverings blown away by the wind during winnowing","ch":4,"k":0},{"w":"yandying","c":"separating less dense particles from denser ones by gently shaking a coolamon","ch":4,"k":1},{"w":"chaff","c":"seed coverings that can be separated from seeds by yandying","ch":4,"k":0},{"w":"Pilbara","c":"region of Western Australia where yandying has been used, even to separate tin from soil","ch":4,"k":0},{"w":"leach","c":"to remove soluble substances by the action of water passing through the material","ch":4,"k":1},{"w":"toxin","c":"a poisonous substance produced by a living thing","ch":4,"k":1},{"w":"cycad","c":"plant with toxic seeds that must be leached in running water before they can be eaten","ch":4,"k":0},{"w":"purification","c":"killing bacteria and removing harmful substances to make water safe to drink","ch":4,"k":0},{"w":"screening","c":"treatment step where mesh screens remove large objects such as twigs and leaves","ch":4,"k":0},{"w":"flocculation","c":"treatment step where a chemical makes small floating particles clump together","ch":4,"k":0},{"w":"alum","c":"chemical added to cloudy water to make tiny floating particles clump together","ch":4,"k":0},{"w":"floc","c":"the clumps of particles that form when alum is added to cloudy water","ch":4,"k":0},{"w":"sedimentation","c":"treatment step where heavy clumps settle to the bottom of a tank","ch":4,"k":0},{"w":"sludge","c":"thick sediment collected from the bottom of water and sewage treatment tanks","ch":4,"k":0},{"w":"fluoride","c":"chemical added to drinking water to help prevent tooth decay","ch":4,"k":0},{"w":"chlorine","c":"chemical added to water to kill harmful organisms such as bacteria","ch":4,"k":0},{"w":"aeration","c":"treatment step where air or oxygen is added to water or sewage","ch":4,"k":0},{"w":"sewage","c":"semi-liquid human waste","ch":4,"k":1},{"w":"sewerage","c":"a system of pipes that carry sewage","ch":4,"k":1},{"w":"disinfection","c":"a method of destroying bacteria, often using special light or chlorine","ch":4,"k":1},{"w":"ultraviolet","c":"_____ light is used in the final treatment stage to kill harmful bacteria","ch":4,"k":0},{"w":"bacteria","c":"microorganisms that break down sewage, but harmful ones must be killed before water is safe","ch":4,"k":0},{"w":"osmosis","c":"reverse _____ pushes recycled water through very fine membranes to purify it","ch":4,"k":0},{"w":"crude","c":"_____ oil has not been separated into usable petroleum products","ch":4,"k":1},{"w":"spill","c":"an oil _____ is the accidental release of crude oil into the environment","ch":4,"k":0},{"w":"slick","c":"an oil _____ is a thin layer of oil on the surface of water","ch":4,"k":1},{"w":"rig","c":"an oil _____ is used to drill crude oil from reservoirs under the ocean","ch":4,"k":0},{"w":"tanker","c":"a massive ship that transports oil","ch":4,"k":0},{"w":"booms","c":"floating barriers used to contain oil on the surface of the water","ch":4,"k":0},{"w":"skimmers","c":"devices that scoop or suck oil from the surface of the water","ch":4,"k":0},{"w":"sorbent","c":"_____ booms soak up only oil, a bit like a disposable nappy","ch":4,"k":0}];
-const MAX = 7;
-const SAVE = 'y7t4hangman';
+// ---- read the settings and word list from the top of the file ----
+const GROUPS = (GAME.groups || []).map(g => ({id: String(g.id).trim(), name: g.name || String(g.id), about: g.about || ''}));
+const BAD_LINES = [];
+const WORDS = [];
+document.getElementById('wordList').textContent.split(/\r?\n/).forEach((line, n) => {
+  const s = line.trim();
+  if(!s || s.startsWith('#')) return;
+  const p = s.split('|').map(v => v.trim());
+  const [g, k, w] = p, c = p.slice(3).join(' | ');
+  if(p.length < 4 || !w || !c || !/^[A-Za-z][A-Za-z '\-]*$/.test(w)){ BAD_LINES.push(n + 1); return; }
+  if(!GROUPS.some(x => x.id === g)) GROUPS.push({id: g, name: (GAME.groupWord || 'Group') + ' ' + g, about: ''});
+  WORDS.push({g, k: /^k/i.test(k) ? 1 : 0, w: w.replace(/\s+/g, ' '), c});
+});
+const HAS_KEYS = WORDS.some(x => x.k);
+const MAX = Math.max(3, Math.min(7, Math.round(GAME.lives) || 7));
+const SAVE = GAME.saveName || 'hangman';
 const $ = id => document.getElementById(id);
+const gName = id => (GROUPS.find(x => x.id === id) || {name: id}).name;
+document.getElementById('gameTitle').textContent = GAME.title || 'Hangman';
 
 // leaf positions: [x, y, side(-1 left / 1 right), rotation]
 const LEAVES = [[128,205,-1],[130,190,1],[132,165,-1],[131,148,1],[128,124,-1],[127,104,1],[129,84,-1]];
@@ -247,11 +648,16 @@ const LEAVES = [[128,205,-1],[130,190,1],[132,165,-1],[131,148,1],[128,124,-1],[
 let S = null; // state
 
 function fresh(settings){
-  return {settings: settings || {ch:'b', set:'a'}, deck:[], pos:0, cur:null, guessed:[], misses:0, done:null,
-          stats:{asked:0, solved:0, missed:0, skipped:0, streak:0, best:0, ch:{3:[0,0],4:[0,0]}}, hist:[]};
+  return {v:2, settings: settings || {g:'all', set:'a'}, deck:[], pos:0, cur:null, guessed:[], misses:0, done:null,
+          stats:{asked:0, solved:0, missed:0, skipped:0, streak:0, best:0, g:{}}, hist:[]};
 }
 function load(){
-  try{ const raw = localStorage.getItem(SAVE); if(raw){ const o = JSON.parse(raw); if(o && o.stats) return o; } }catch(e){}
+  try{ const raw = localStorage.getItem(SAVE); if(raw){ const o = JSON.parse(raw); if(o && o.stats){
+    if(o.v !== 2){ // saved by an older version of this page
+      o.v = 2; o.settings = {g: o.settings && o.settings.ch && o.settings.ch !== 'b' ? o.settings.ch : 'all', set: (o.settings && o.settings.set) || 'a'};
+      o.stats.g = o.stats.ch || {}; delete o.stats.ch;
+    }
+    return o; } } }catch(e){}
   return null;
 }
 function save(){ try{ localStorage.setItem(SAVE, JSON.stringify(S)); }catch(e){} }
@@ -259,8 +665,8 @@ function save(){ try{ localStorage.setItem(SAVE, JSON.stringify(S)); }catch(e){}
 function pool(settings){
   const seen = new Set(), out = [];
   WORDS.forEach((x,i) => {
-    if(settings.ch !== 'b' && String(x.ch) !== settings.ch) return;
-    if(settings.set === 'k' && !x.k) return;
+    if(settings.g !== 'all' && x.g !== settings.g) return;
+    if(HAS_KEYS && settings.set === 'k' && !x.k) return;
     const key = x.w.toLowerCase();
     if(seen.has(key)) return; seen.add(key); out.push(i);
   });
@@ -293,8 +699,9 @@ function check(){
 function finish(result){
   S.done = result;
   const x = WORDS[S.cur], st = S.stats;
-  st.asked++; st.ch[x.ch][0]++;
-  if(result === 'ok'){ st.solved++; st.ch[x.ch][1]++; st.streak++; st.best = Math.max(st.best, st.streak);
+  const gs = st.g[x.g] || (st.g[x.g] = [0,0]);
+  st.asked++; gs[0]++;
+  if(result === 'ok'){ st.solved++; gs[1]++; st.streak++; st.best = Math.max(st.best, st.streak);
     if(S.clue) st.solvedClue = (st.solvedClue||0) + 1; else st.solvedNoClue = (st.solvedNoClue||0) + 1; }
   else { st.streak = 0; if(result === 'no') st.missed++; else st.skipped++; }
   S.hist.push({i:S.cur, r:result, m:S.misses, c:!!S.clue, s:S.shown||0});
@@ -313,7 +720,7 @@ function skip(){ if(S.done) return; finish('sk'); save(); render(false); }
 // ---------- drawing ----------
 function drawPlant(){
   const g = $('leaves'); g.innerHTML = '';
-  LEAVES.forEach(([x,y,side],i) => {
+  LEAVES.slice(0, MAX).forEach(([x,y,side],i) => {
     const p = document.createElementNS('http://www.w3.org/2000/svg','path');
     const len = 58 - i*3, tip = x + side*len;
     p.setAttribute('d', `M${x} ${y} C${x+side*len*0.35} ${y-24} ${tip-side*8} ${y-20} ${tip} ${y-6} C${tip-side*10} ${y+10} ${x+side*len*0.3} ${y+10} ${x} ${y} Z`);
@@ -376,8 +783,8 @@ function render(newWord, justGuessed){
   $('clue').textContent = x.c;
   const clueOpen = !!S.clue || !!S.done;
   $('clue').hidden = !clueOpen; $('clueBtn').hidden = clueOpen;
-  const tags = [`<span class="tag">Chapter ${x.ch}</span>`];
-  if(x.k) tags.push('<span class="tag kt">Textbook key term</span>');
+  const tags = GROUPS.length > 1 ? [`<span class="tag">${esc(gName(x.g))}</span>`] : [];
+  if(x.k) tags.push(`<span class="tag kt">${esc(GAME.keyTermLabel || 'Key term')}</span>`);
   const nw = x.w.split(' ').length;
   if(nw > 1) tags.push(`<span class="tag">${nw} words</span>`);
   $('tags').innerHTML = tags.join('');
@@ -423,10 +830,11 @@ function render(newWord, justGuessed){
 }
 function updateTally(){
   $('tally').innerHTML = `Solved <b>${S.stats.solved}</b> of ${S.stats.asked}`;
-  const lab = {3:'Chapter 3', 4:'Chapter 4', b:'Chapters 3 and 4'}[S.settings.ch];
-  const set = S.settings.set === 'k' ? 'textbook key terms' : 'all words';
-  const left = Math.max(0, S.deck.length - S.pos);
-  $('subtitle').textContent = `Year 7 Science · ${lab}, ${set} · ${left} left in this round`;
+  const bits = [GAME.subtitle || ''];
+  if(GROUPS.length > 1) bits.push(S.settings.g === 'all' ? 'all ' + (GAME.groupWord || 'group').toLowerCase() + 's' : gName(S.settings.g));
+  if(HAS_KEYS) bits.push(S.settings.set === 'k' ? (GAME.keyTermLabel || 'Key term').toLowerCase() + 's only' : 'all words');
+  bits.push(`${Math.max(0, S.deck.length - S.pos)} left in this round`);
+  $('subtitle').textContent = bits.filter(Boolean).join(' · ');
 }
 
 // ---------- report card ----------
@@ -438,11 +846,12 @@ function openReport(){
   const pct = st.asked ? Math.round(100*st.solved/st.asked) : 0;
   $('rBar').style.width = pct + '%';
   $('rPct').textContent = st.asked ? `${pct}% solved` + ((st.solvedNoClue||0) + (st.solvedClue||0) ? ` · ${st.solvedNoClue||0} without the clue, ${st.solvedClue||0} with it` : '') + (st.skipped ? ` · ${st.skipped} skipped, ${st.missed} ran out of leaves` : '') : 'No words finished yet. Solve one and come back.';
-  $('rChs').innerHTML = [3,4].map(c => {
-    const [a,s] = st.ch[c]; const p = a ? Math.round(100*s/a) : 0;
-    return `<b>Chapter ${c}</b><div class="bar"><i style="width:${p}%"></i></div><span>${s} of ${a}</span>`;
+  $('rChs').hidden = GROUPS.length < 2;
+  $('rChs').innerHTML = GROUPS.map(g => {
+    const [a,s] = st.g[g.id] || [0,0]; const p = a ? Math.round(100*s/a) : 0;
+    return `<b>${esc(g.name)}</b><div class="bar"><i style="width:${p}%"></i></div><span>${s} of ${a}</span>`;
   }).join('');
-  const li = h => { const x = WORDS[h.i]; const ic = h.r==='ok'?'✓':(h.r==='no'?'✗':'–');
+  const li = h => { const x = WORDS[h.i] || {w:'(word removed)', c:''}; const ic = h.r==='ok'?'✓':(h.r==='no'?'✗':'–');
     const cls = h.r==='ok'?'ok':(h.r==='no'?'no':'sk');
     let tg = '';
     if(h.c === true) tg += '<span class="htag wc">clue used</span>';
@@ -466,14 +875,31 @@ function openSettings(first){
   syncSeg(); $('setOv').hidden = false; $('setGo').focus();
 }
 function syncSeg(){
-  document.querySelectorAll('#segCh button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pend.ch));
+  document.querySelectorAll('#segCh button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pend.g));
   document.querySelectorAll('#segSet button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pend.set));
   $('setCount').textContent = `${pool(pend).length} words in this list. Scores on your report card carry over.`;
 }
-document.querySelectorAll('#segCh button').forEach(b => b.addEventListener('click', () => { pend.ch = b.dataset.v; syncSeg(); }));
+// build the group buttons from GAME.groups
+(function(){
+  const seg = $('segCh');
+  const opts = GROUPS.map(g => ({v: g.id, name: g.name, about: g.about}));
+  opts.push({v: 'all', name: 'All ' + (GAME.groupWord || 'group').toLowerCase() + 's', about: 'Everything mixed together'});
+  opts.forEach(o => {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.v = o.v; b.id = 'grp-' + o.v.replace(/\W/g, '_');
+    b.textContent = o.name; if(o.about){ const sm = document.createElement('small'); sm.textContent = o.about; b.appendChild(sm); }
+    b.addEventListener('click', () => { pend.g = o.v; syncSeg(); });
+    seg.appendChild(b);
+  });
+  $('segChH').textContent = GAME.groupWord || 'Group';
+  $('optCh').hidden = GROUPS.length < 2;
+  $('optSet').hidden = !HAS_KEYS;
+  $('setkName').textContent = (GAME.keyTermLabel || 'Key term') + 's';
+  if(BAD_LINES.length){ $('setWarn').hidden = false;
+    $('setWarn').textContent = `Teacher note: ${BAD_LINES.length} line${BAD_LINES.length>1?'s':''} of the word list could not be read (line ${BAD_LINES.slice(0,8).join(', ')}${BAD_LINES.length>8?'…':''}). Check the format: group | K or - | answer | clue.`; }
+})();
 document.querySelectorAll('#segSet button').forEach(b => b.addEventListener('click', () => { pend.set = b.dataset.v; syncSeg(); }));
 $('setGo').addEventListener('click', () => {
-  const changed = pend.ch !== S.settings.ch || pend.set !== S.settings.set || S.cur == null;
+  const changed = pend.g !== S.settings.g || pend.set !== S.settings.set || S.cur == null;
   S.settings = pend; $('setOv').hidden = true;
   if(changed){ newDeck(); nextWord(); } else { save(); render(false); }
 });
@@ -483,9 +909,11 @@ $('repBtn').addEventListener('click', openReport);
 $('repClose').addEventListener('click', () => { $('repOv').hidden = true; });
 $('resetBtn').addEventListener('click', () => { $('resetConfirm').hidden = false; $('resetNo').focus(); });
 $('resetNo').addEventListener('click', () => { $('resetConfirm').hidden = true; });
-$('resetYes').addEventListener('click', () => {
-  const set = S.settings; S = fresh(set); newDeck(); nextWord(); $('repOv').hidden = true;
-});
+function resetAll(){ const set = S.settings; S = fresh(set); newDeck(); nextWord(); $('repOv').hidden = true; $('resetBar').hidden = true; }
+$('resetYes').addEventListener('click', resetAll);
+$('hdrReset').addEventListener('click', () => { $('resetBar').hidden = false; $('hdrResetNo').focus(); });
+$('hdrResetNo').addEventListener('click', () => { $('resetBar').hidden = true; });
+$('hdrResetYes').addEventListener('click', resetAll);
 $('setBtn').addEventListener('click', () => openSettings(false));
 $('hintBtn').addEventListener('click', hint);
 $('clueBtn').addEventListener('click', showClue);
@@ -507,6 +935,7 @@ document.addEventListener('keydown', e => {
 function start(data){
   drawPlant(); buildKbd();
   S = (data && data.S) || load();
+  if(S && S.settings && S.settings.g !== 'all' && !GROUPS.some(g => g.id === S.settings.g)) S.settings.g = 'all';
   if(S && S.cur != null && WORDS[S.cur]){ render(true); }
   else { S = fresh(); newDeck(); S.cur = null; openSettings(true); S.cur = S.deck[0]; render(true); S.cur = null; }
 }
