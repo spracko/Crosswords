@@ -1,0 +1,878 @@
+<title>Atoms &amp; Earth Hangman</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--
+=====================================================================
+  HOW TO TAILOR THIS GAME FOR YOUR CLASS
+  You only need to edit the two blocks below (GAME SETTINGS and WORD LIST),
+  plus the <title> line above. Do not change anything further down.
+  See "Hangman - tailoring guide.md" for step-by-step instructions.
+=====================================================================
+-->
+<script>
+/* ===================== GAME SETTINGS (edit me) ===================== */
+const GAME = {
+  title:    "Atoms & Earth Hangman",   // big heading on the page (also change <title> at the very top)
+  subtitle: "Year 9 Science",             // small line under the heading
+  groupWord: "Topic",                     // what your word groups are called: Chapter, Topic, Unit, Week...
+  groups: [                               // one line per group. "id" must match column 1 of the word list
+    { id: "3A", name: "3A Resources and mining", about: "Chapter 3, sections 3.01 to 3.04" },
+    { id: "3B", name: "3B Atoms and bonding", about: "Chapter 3, sections 3.05 to 3.10" },
+    { id: "3C", name: "3C Organic chemistry and fuels", about: "Chapter 3, sections 3.11 to 3.15" },
+    { id: "3D", name: "3D Polymers and plastics", about: "Chapter 3, sections 3.16 to 3.19" },
+    { id: "4A", name: "4A Sustainability and Country", about: "Chapter 4, sections 4.1, 4.2 and 4.11" },
+    { id: "4B", name: "4B Climate and the greenhouse effect", about: "Chapter 4, sections 4.3 to 4.6" },
+    { id: "4C", name: "4C Climate change and its effects", about: "Chapter 4, sections 4.7 to 4.9 and 4.14" },
+    { id: "4D", name: "4D Pollution and recycling", about: "Chapter 4, sections 4.10, 4.12 and 4.13" },
+  ],
+  keyTermLabel: "Textbook key term",      // tag shown on words marked K in the word list
+  lives: 7,                               // wrong guesses allowed per word: any number from 3 to 7
+  saveName: "y9t4atomsearthhangman",      // give each copy its own name so saved scores don't mix
+};
+</script>
+
+<!-- ===================== WORD LIST (edit me) =====================
+  One word per line:   group id | K or - | answer | clue
+    group id : must match an "id" in GAME.groups above
+    K or -   : K = textbook key term, - = other word
+    answer   : letters only; spaces, hyphens and apostrophes are allowed
+    clue     : the hint students can choose to show
+  Lines starting with # are notes and are ignored. Blank lines are fine.
+-->
+<script type="text/plain" id="wordList">
+# ---- Chapter 3: Resources, bonding and materials ----
+# 3A Resources and mining (3.01 to 3.04)
+3A | K | crude oil | a naturally occurring liquid fossil fuel that is refined to make petrol, plastics and many other chemicals
+3A | K | finite | limited in size or amount, so it can run out
+3A | K | fossil fuel | an energy source such as coal, oil or natural gas, made from the remains of ancient living things
+3A | K | made resource | something useful, such as steel or glass, that people manufacture from materials found in nature
+3A | K | natural resource | something useful, such as water, timber or iron ore, that can be used in the form it is found on Earth
+3A | K | non-renewable | describes a resource that is finite and will run out, such as coal
+3A | K | renewable | describes a resource that can be replaced and will not run out, such as sunlight
+3A | K | resource | anything that people find useful, such as water, minerals or timber
+3A | K | andesitic hornfels | a dark, fine-grained, very hard metamorphic rock with a distinct green colour, used for axe heads
+3A | K | binding agent | a substance that holds other materials together to form one solid whole
+3A | K | crystalline | describes a solid with a regular, repeating arrangement of particles, like a gemstone
+3A | K | iron oxide | a dark red solid found as the mineral haematite; the main part of rust
+3A | K | thermoplastic | a substance that softens when heated and hardens when cooled, again and again; used as a resin to fix axe heads
+3A | K | metal ore | rock containing enough of a valuable mineral, such as bauxite, to be profitable to mine
+3A | K | mineral deposit | rocks that contain a particular valuable substance in large amounts
+3A | K | mineral reserves | the part of a deposit that can be extracted from the ground at a profit
+3A | K | smelt | to extract metal from ore by heating and melting it
+3A | K | biodiversity | the variety of organisms in an ecosystem
+3A | K | habitat | the place where an animal or plant naturally lives
+3A | - | ochre | a soft, coloured mineral that First Nations Peoples grind into paint
+3A | - | pigment | a coloured powder used to make paint, such as ground ochre
+3A | - | grinding stone | a hard, flat rock used to shape an axe head or crush seeds
+3A | - | quarry | a site where rock is dug or cut out of the ground
+3A | - | bauxite | the ore that aluminium is refined from, one of Australia's most abundant minerals
+3A | - | haematite | the red mineral form of iron oxide, and an important iron ore
+3A | - | lithium | a light metal mined in Australia and used in rechargeable batteries
+3A | - | coal | a black, rock-like fossil fuel burned in power stations
+3A | - | natural gas | a fossil fuel made mostly of methane, piped to homes for cooking and heating
+3A | - | rehabilitate | what mine owners must do to the land after mining so that plants and animals can return
+3A | - | steel | a strong alloy made by mixing iron with a little carbon
+
+# 3B Atoms and bonding (3.05 to 3.10)
+3B | K | atom | the smallest particle of a chemical element, made of electrons, protons and neutrons
+3B | K | atomic number | how many protons are in the nucleus, given the symbol Z
+3B | K | chemical bond | an electrostatic force that holds atoms to one another
+3B | K | compound | a pure substance made of two or more types of atoms joined in fixed ratios
+3B | K | electron shell | a region around the nucleus where a set number of negative particles orbit at one energy level
+3B | K | electrostatic force | the attraction between positive and negative charges
+3B | K | element | a pure substance made of only one type of atom
+3B | K | Bohr diagram | a drawing that shows how an atom's electrons are arranged in shells
+3B | K | electron configuration | the arrangement of negative particles into shells around the nucleus, such as 2,8,1 for sodium
+3B | K | noble gas configuration | a full outer shell like helium, neon and argon have, which other atoms reach by bonding
+3B | K | octet rule | atoms tend to gain, lose or share electrons until they have eight in their outer shell
+3B | K | valence electrons | the negative particles in the outermost shell of an atom, which take part in bonding
+3B | K | valence shell | the outermost energy level of an atom
+3B | K | anion | a negatively charged ion, such as chloride
+3B | K | cation | a positively charged ion, such as sodium
+3B | K | chemical formula | symbols such as NaCl that show the ratio of elements in a compound
+3B | K | ion | an atom that has gained or lost electrons, so it carries a positive or negative charge
+3B | K | ionic bond | the electrostatic force between a cation and an anion
+3B | K | lattice | a three-dimensional repeating structure or pattern, as in a salt crystal
+3B | K | valency | the combining power of an atom; for an ion, its charge
+3B | K | alloy | a metallic substance made of a metal mixed with at least one other element, such as bronze
+3B | K | delocalised electrons | negative particles that are free to move through a metal and let it carry a current
+3B | K | metallic bond | what holds iron or copper together: positive ions in a sea of free electrons
+3B | K | covalent bond | a link in which two atoms share one or more pairs of electrons
+3B | K | covalent network solid | a giant structure, like diamond, where every atom is joined to its neighbours by shared electron pairs
+3B | K | diatomic molecules | particles such as O2 and H2 that each contain just two atoms joined together
+3B | K | double covalent bond | two pairs of electrons shared between two atoms
+3B | K | molecular formula | symbols such as H2O or CO2 that give the exact number of each type of atom in a particle
+3B | K | molecule | two or more atoms covalently bonded into a separate unit
+3B | K | single covalent bond | one pair of electrons shared between two atoms
+3B | K | triple covalent bond | three pairs of electrons shared between two atoms
+3B | K | crystalline solid | a substance with particles in a highly ordered pattern, such as salt or quartz
+3B | K | giant network solid | a huge continuous structure of covalently bonded atoms, such as silica in sand
+3B | - | proton | a positive particle in the nucleus of an atom
+3B | - | neutron | a particle in the nucleus that has no charge
+3B | - | electron | a tiny negative particle that orbits the nucleus
+3B | - | nucleus | the dense centre of an atom where protons and neutrons are found
+3B | - | periodic table | the chart that arranges all the elements in order of atomic number
+3B | - | noble gas | an unreactive element such as helium or neon, with a full outer shell
+3B | - | group | a vertical column of the periodic table; its elements have the same number of valence electrons
+3B | - | period | a horizontal row of the table of elements
+3B | - | sodium chloride | table salt, NaCl, an ionic compound
+3B | - | ionic compound | a substance such as table salt, made of positive and negative ions held in a lattice
+3B | - | malleable | able to be hammered into thin sheets, like most metals
+3B | - | ductile | able to be drawn out into a wire
+3B | - | conductor | a material that lets electricity or heat pass through it easily
+3B | - | lustre | the shine of a freshly cut or polished metal surface
+3B | - | brittle | breaks or shatters easily instead of bending
+3B | - | diamond | a very hard covalent network solid made of pure carbon
+3B | - | bronze | an alloy of copper and tin
+3B | - | dot formula | a diagram that shows the valence electrons of bonded atoms as small marks around their symbols
+
+# 3C Organic chemistry and fuels (3.11 to 3.15)
+3C | K | hydrocarbon | an organic compound containing only two elements, C and H
+3C | K | inorganic compound | a substance with no carbon to hydrogen bonds, such as table salt
+3C | K | organic chemistry | the study of carbon-containing compounds
+3C | K | organic compound | a substance containing carbon, usually bonded to hydrogen, such as methane or glucose
+3C | K | alkane | a hydrocarbon containing only single covalent bonds
+3C | K | alkene | a hydrocarbon containing a carbon to carbon double bond
+3C | K | alkyne | a hydrocarbon containing a carbon to carbon triple bond
+3C | K | functional group | the atom, cluster of atoms or feature, such as a double bond, that gives a compound its chemical properties
+3C | K | general formula | an expression such as CnH2n+2 that fits every member of a class of compounds
+3C | K | homologous series | a class of compounds with the same functional group, whose members each differ by CH2
+3C | K | saturated compound | a substance whose carbon atoms are joined only by single bonds
+3C | K | unsaturated compound | a substance with at least one double or triple carbon to carbon bond
+3C | K | viscosity | a substance's resistance to flowing; honey and bitumen have a high one
+3C | K | IUPAC | the abbreviation for the International Union of Pure and Applied Chemistry
+3C | K | locant | a number in a name that shows which carbon a branch or bond is on
+3C | K | prefix | letters or numbers placed before the stem of a word
+3C | K | skeletal formula | a shorthand drawing of an organic compound using only lines, with C and H atoms not shown
+3C | K | stem | the part of an organic name that shows how many carbons are in the longest chain, such as meth or eth
+3C | K | structural formula | a drawing that shows how every atom in a compound is arranged and joined
+3C | K | suffix | letters placed after the stem of a word, such as -ane or -ene
+3C | K | asphalt | a mixture of gravel, sand and bitumen used to make roads
+3C | K | bitumen | the heaviest fraction of crude oil, left over after fractional distillation
+3C | K | condense | to change from a gas to a liquid
+3C | K | feedstock | a raw chemical used to supply large-scale industrial reactions
+3C | K | fraction | one part of a larger mixture of many parts, such as petrol from crude oil
+3C | K | fractional distillation | separating a mixture into parts according to their different boiling points
+3C | K | fractionating column | a tall tower that is cooler at the top, where crude oil vapours condense at different heights
+3C | K | biofuel | an energy source such as ethanol, made from plants or animal waste instead of fossil sources
+3C | K | combustion | a reaction that involves burning in oxygen to release heat
+3C | K | exothermic | describes a reaction that releases energy and makes the temperature rise
+3C | K | oxidation | a reaction that takes place in the presence of oxygen
+3C | K | soot | the black form of carbon made by incomplete combustion
+3C | - | methane | the simplest alkane, CH4, and the main part of natural gas
+3C | - | ethane | the alkane with two carbon atoms
+3C | - | propane | the three-carbon alkane sold in barbecue gas bottles
+3C | - | ethene | the simplest alkene, C2H4, used to make polyethylene
+3C | - | carbon monoxide | the poisonous gas CO, made by incomplete combustion
+3C | - | carbon dioxide | the gas CO2, made by complete combustion
+3C | - | incomplete combustion | burning with too little oxygen, which makes soot and carbon monoxide
+3C | - | complete combustion | burning with plenty of oxygen, which makes only carbon dioxide and water
+3C | - | petrol | a crude oil fraction used as fuel in most cars
+3C | - | diesel | a crude oil fraction used as fuel in trucks and buses
+3C | - | kerosene | a crude oil fraction used as jet fuel
+3C | - | ethanol | an alcohol that can be made from plants and used as a biofuel
+3C | - | refinery | an industrial plant where crude oil is separated and processed
+3C | - | glucose | the sugar molecule C6H12O6
+
+# 3D Polymers and plastics (3.16 to 3.19)
+3D | K | addition polymerisation | a reaction in which alkenes join at their carbon to carbon double bond to form long chains
+3D | K | monomer | a small molecule that joins with others in a repeating pattern to make a polymer
+3D | K | polyethylene | the common name for the world's most widely used plastic, made from ethene units
+3D | K | polymer | a long-chain molecule made of many small repeating units
+3D | K | polymerisation | a reaction in which monomers combine to form long-chain molecules
+3D | K | synthesise | to make something new by combining smaller parts
+3D | K | synthetic | made by humans using non-natural methods
+3D | K | biodegradable | able to be broken down, for example by bacteria
+3D | K | cross-links | chemical bonds that join polymer chains to one another
+3D | K | inert | chemically unreactive
+3D | K | plasticise | to soften a polymer by adding lubricating chemicals so it becomes more flexible
+3D | K | PVC | the abbreviation for polyvinyl chloride
+3D | K | thermoset | a polymer with cross-links that chars when heated instead of melting
+3D | K | vulcanised rubber | natural tree latex that has been modified with cross-links to make it tougher, as in tyres
+3D | K | bioaccumulation | the build-up of chemicals such as microplastics in the tissues of a living organism
+3D | K | biomagnification | increasing concentrations of toxins in organisms further up the food chain
+3D | K | microbeads | tiny plastic spheres once added to face scrubs for exfoliating
+3D | K | microplastics | tiny pieces, smaller than 5 mm, that form when larger plastic items break down
+3D | K | bioplastic | a polymer made from biological material such as corn or sugar, instead of crude oil
+3D | K | PLA | the abbreviation for polylactic acid, a polymer made from corn or sugar
+3D | - | plastic | a synthetic polymer that can be moulded into shape
+3D | - | polypropylene | a tough polymer used in carpet and clothing fibres
+3D | - | polystyrene | a polymer used in foam packaging and cups
+3D | - | nylon | a strong synthetic polymer used for thread and rope
+3D | - | cellulose | the natural plant polymer found in cotton and wood
+3D | - | starch | a natural plant polymer used to make some bioplastics
+3D | - | latex | the milky sap from rubber trees, a natural polymer
+3D | - | single-use | describes plastics such as straws that are used once and thrown away
+3D | - | food chain | the feeding sequence through which microplastics build up, from plankton to large fish
+3D | - | compost | rotting plant and food matter that bacteria and fungi break down; some bioplastics break down in it
+
+# ---- Chapter 4: Environmental sustainability ----
+# 4A Sustainability and caring for Country (4.1, 4.2 and 4.11)
+4A | K | sustainable | able to be kept going at a certain level or rate over time
+4A | K | biodiversity | the range of different living things in an ecosystem
+4A | K | ecosystem service | any benefit people get from nature, such as clean water, pollination or oxygen
+4A | K | Country | a First Nations idea covering land, waters, sky, lore, culture, family and identity
+4A | K | dominion | having power or control over something
+4A | K | megafauna | the very large mammals and marsupials that died out in Australia long ago
+4A | K | Dreaming | how Aboriginal and Torres Strait Islander peoples relate to each other and to the human and more-than-human world
+4A | K | tuber | the nutrient-rich underground part of a plant such as the yam daisy
+4A | - | Sustainable Development Goals | the 17 United Nations targets for a better world by 2030
+4A | - | overharvesting | taking fish or trees faster than they can regrow
+4A | - | invasive species | introduced pests, such as cane toads, that threaten native wildlife
+4A | - | conservation | protecting ecosystems and habitats from damage
+4A | - | land clearing | removing native vegetation for farms or housing, which damages ecosystems
+4A | - | extinction | when the last member of a species dies out
+4A | - | ranger | a person who cares for land and wildlife on Country
+4A | - | murnong | the yam daisy, a staple food in south-eastern Australia
+4A | - | fish trap | stone walls built across rivers, as at Brewarrina, to catch food
+4A | - | eel trap | a channel system built at Budj Bim, Victoria, to catch and store a long, slippery fish
+4A | - | weir | a low stone wall built to hold water in the landscape
+4A | - | aquaculture | farming or harvesting fish and other water animals
+
+# 4B Weather, climate and the greenhouse effect (4.3 to 4.6)
+4B | K | weather | conditions in the atmosphere at a particular place and time
+4B | K | climate | the pattern of weather over at least 30 years
+4B | K | climate zone | a region of the world, such as tropical or temperate, with its own long-term weather pattern
+4B | K | meteorologist | a scientist who studies the atmosphere and forecasts the weather
+4B | K | ocean circulation | the large-scale movement of seawater in major currents
+4B | K | atmosphere | the layer of gases around Earth, about 600 km thick
+4B | K | greenhouse effect | Earth's atmosphere trapping heat from the Sun, which keeps the planet warm enough for life
+4B | K | greenhouse gas | a substance such as carbon dioxide or methane that traps heat in the air
+4B | K | enhanced greenhouse effect | the stronger warming caused by heat-trapping gases released by humans
+4B | K | Industrial Revolution | the period from the late 1700s when manufacturing moved to large factories powered by fossil fuels
+4B | K | carbon sequestration | capturing and storing CO2 from the air, for example in trees, soil or underground
+4B | K | energy efficiency | how much useful output a device gives compared with what is put in
+4B | K | greenhouse gas emission | the release of heat-trapping gases such as CO2 into the air
+4B | K | net zero emissions | when the greenhouse gases released are balanced by those absorbed
+4B | - | troposphere | the lowest layer of the atmosphere, where weather happens
+4B | - | stratosphere | the layer of the atmosphere that contains the ozone layer
+4B | - | nitrogen | the most common gas in the atmosphere, about 78%
+4B | - | infrared radiation | the heat that Earth's warm surface gives off, which greenhouse gases absorb
+4B | - | water vapour | the greenhouse gas that stays in the atmosphere for only a few days
+4B | - | nitrous oxide | the greenhouse gas N2O, which lasts over 100 years in the atmosphere
+4B | - | Koppen | the _____ system classifies the world's climate zones
+4B | - | Paris Agreement | the 2015 international deal that aims to limit global warming
+4B | - | Kyoto Protocol | the 1997 international agreement to cut greenhouse gases
+4B | - | Keeling Curve | the graph of rising carbon dioxide measured at Mauna Loa, Hawaii
+4B | - | solar panel | a device, often on a roof, that makes electricity from sunlight
+4B | - | electric vehicle | a car powered by a battery instead of petrol
+4B | - | pumped hydro | storing energy by pumping water uphill, then releasing it through turbines later
+
+# 4C Climate change and its effects (4.7 to 4.9 and 4.14)
+4C | K | glacier | a slow-moving mass of ice built up from snow
+4C | K | precipitation | water, as rain, hail or snow, that falls from the atmosphere
+4C | K | thermal expansion | an increase in volume caused by an increase in temperature
+4C | K | water cycle | the processes that move H2O between oceans, air, land and living things
+4C | K | global warming | the rise in Earth's average temperature caused by human greenhouse gas emissions
+4C | K | alpine | describes high-elevation mountain areas
+4C | K | carbon cycle | the natural movement of the element C between air, oceans, rocks and living things
+4C | K | ocean acidification | a fall in seawater pH as it absorbs more carbon dioxide
+4C | K | coral atoll | a ring-shaped island formed on a reef, like many in Tuvalu
+4C | K | coral bleaching | when reef animals turn white after losing the algae that live in them
+4C | K | groundwater | the supply held beneath the surface in gaps in rock and soil, which can be pumped up by bores
+4C | K | symbiotic relationship | a partnership in which both organisms depend on each other, like coral and its algae
+4C | K | zooxanthellae | algae that live inside coral tissue and supply most of its energy
+4C | - | sea level | the height of the ocean surface, which is rising as ice melts and seawater warms
+4C | - | heatwave | three or more days of unusually high temperatures
+4C | - | cyclone | a powerful tropical storm, such as Yasi in 2011
+4C | - | bushfire | a blaze in the Australian bush, made more likely by heat and dryness
+4C | - | drought | a long period with much less rain than normal
+4C | - | ice core | a long cylinder drilled from a glacier that holds air bubbles from the past
+4C | - | carbonic acid | what CO2 forms when it dissolves in seawater, H2CO3
+4C | - | calcium carbonate | the substance that shells and coral skeletons are made of
+4C | - | Great Barrier Reef | the world's largest coral system, off the coast of Queensland
+4C | - | sediment | soil washed into the sea that clouds the water and smothers coral
+4C | - | storm surge | a rise in seawater pushed ashore by a cyclone
+4C | - | evaporation | the change of liquid water into vapour, which increases as oceans warm
+4C | - | mountain pygmy possum | an alpine marsupial that needs winter snow cover to survive
+4C | - | Tuvalu | a low-lying Pacific nation threatened by rising seas
+4C | - | polar bear | an Arctic animal that is losing its sea-ice habitat
+
+# 4D Pollution, resources and recycling (4.10, 4.12 and 4.13)
+4D | K | biodegrade | to break down naturally through the action of microorganisms
+4D | K | eutrophication | excess nutrients in water causing heavy algal growth
+4D | K | photosynthesis | the process in which plants and algae use sunlight to turn carbon dioxide and water into glucose and oxygen
+4D | K | crude oil | the liquid fossil fuel that most plastics and fuels are refined from
+4D | K | landfill | getting rid of waste by burying it
+4D | K | polymer | plastics are this type of long-chain molecule, built from repeating monomers
+4D | K | recycle | to turn waste into reusable materials
+4D | - | pollution | adding a substance to the environment faster than it can be broken down
+4D | - | macroplastics | pieces of rubbish larger than 0.5 cm, like bottle lids, that animals mistake for food
+4D | - | Great Pacific Garbage Patch | a huge area of floating rubbish in the ocean between Hawaii and California
+4D | - | gyre | a huge circling ocean current that traps floating plastic
+4D | - | algal bloom | the fast growth of algae in water polluted with nutrients
+4D | - | decomposers | bacteria and fungi that break down dead algae and use up oxygen
+4D | - | dead zone | an area of water with so little oxygen that fish cannot survive
+4D | - | fertiliser | nutrients spread on farms that can wash into rivers and cause eutrophication
+4D | - | circular economy | a system that keeps materials in use for as long as possible to cut waste
+4D | - | reduce | use less of something, the first of the three Rs
+4D | - | reuse | use an item again, like a glass bottle
+4D | - | repair | fix a broken item to make it last, for example at a community cafe
+4D | - | fast fashion | cheap clothing that is quickly thrown away
+4D | - | green steel | a metal alloy made using old rubber tyres in place of some of the coal
+4D | - | mechanical recycling | sorting, shredding and melting plastic into new items
+4D | - | downcycled | turned into a lower-grade product, like plastic bottles made into park benches
+4D | - | aluminium | a metal that can be recycled using only 5% of the energy needed to make it new
+4D | - | contamination | wrong items in a recycling bin, which can spoil a whole load
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+/* Layout: a greenhouse bench. Seedling on the left (lives), clue card + word tiles + keyboard on the right; stacks on phones. */
+:root{
+  --bg:#eef3ef; --panel:#ffffff; --ink:#1c2b2a; --muted:#5b6d69; --line:#d3ded8;
+  --leaf:#2f8a4e; --leaf-dark:#1f6638; --water:#2b74b8; --water-soft:#dceaf6;
+  --miss:#c4493b; --miss-soft:#f6dedb; --soil:#7a5634; --pot:#b8673f; --sun:#f2b632;
+  --keybg:#f6f9f7; --tile:#ffffff;
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Nunito Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111a19; --panel:#192523; --ink:#e4eeea; --muted:#9bb0aa; --line:#2c3d3a;
+  --leaf:#4fb672; --leaf-dark:#3a9a5a; --water:#6aaee8; --water-soft:#1d3347;
+  --miss:#ef7a6b; --miss-soft:#40231f; --soil:#8a6644; --pot:#c47a52; --sun:#f5c451;
+  --keybg:#20302d; --tile:#1f2d2b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111a19; --panel:#192523; --ink:#e4eeea; --muted:#9bb0aa; --line:#2c3d3a;
+  --leaf:#4fb672; --leaf-dark:#3a9a5a; --water:#6aaee8; --water-soft:#1d3347;
+  --miss:#ef7a6b; --miss-soft:#40231f; --soil:#8a6644; --pot:#c47a52; --sun:#f5c451;
+  --keybg:#20302d; --tile:#1f2d2b; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 24px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;justify-content:space-between}
+.brand{display:flex;flex-direction:column}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,3.2vw,2rem);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);font-size:.9rem}
+.hbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tally{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.95rem}
+.tally b{color:var(--leaf)}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;font-weight:700}
+.btn:hover{border-color:var(--leaf)}
+.btn.primary{background:var(--leaf);border-color:var(--leaf);color:var(--panel)}
+.btn.primary:hover{background:var(--leaf-dark)}
+.btn.report{background:var(--water);border-color:var(--water);color:var(--panel)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.danger{background:var(--miss);border-color:var(--miss);color:var(--panel)}
+.resetbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:var(--miss-soft);border-radius:12px;padding:10px 12px}
+.resetbar span{flex:1 1 240px;font-weight:600}
+.game{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.game{grid-template-columns:minmax(0,1fr)}}
+.bench{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bench svg{width:100%;max-width:260px;height:auto}
+@media (max-width:760px){.bench{flex-direction:row;justify-content:center;padding:8px}.bench svg{max-width:130px}}
+.lives{font-family:var(--display);font-weight:700;font-size:1.05rem;text-align:center}
+.lives small{display:block;font-family:var(--body);font-weight:400;color:var(--muted);font-size:.82rem}
+.play{display:flex;flex-direction:column;gap:14px;min-width:0}
+.clue{background:var(--water-soft);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--panel);color:var(--water)}
+.tag.kt{color:var(--leaf)}
+.clue p{margin:0;font-size:1.12rem;font-weight:600;max-width:65ch}
+.clue .lab{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cluebtn{align-self:flex-start;border:1.5px dashed var(--water);background:var(--panel);color:var(--water);border-radius:10px;padding:8px 14px;font-weight:700}
+.cluebtn:hover{border-style:solid}
+.cluebtn small{font-weight:400;color:var(--muted)}
+.htag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:99px;margin-left:4px;vertical-align:1px}
+.htag.nc{background:color-mix(in srgb,var(--leaf) 16%,var(--panel));color:var(--leaf)}
+.htag.wc{background:var(--water-soft);color:var(--water)}
+.htag.wl{background:color-mix(in srgb,var(--sun) 25%,var(--panel));color:var(--ink)}
+.word{container-type:inline-size;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;padding:10px 0 4px;min-height:70px}
+.wgrp{display:flex;gap:4px;flex-wrap:nowrap}
+.tile{--sz:min(2.7rem,calc((100cqi - (var(--n) - 1) * 4px) / var(--n)));width:var(--sz);height:calc(var(--sz) * 1.25);
+  border-bottom:3px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;
+  font-family:var(--display);font-weight:800;font-size:calc(var(--sz) * .78);line-height:1;padding-bottom:3px;text-transform:uppercase}
+.tile.punct{border-bottom-color:transparent}
+.tile.show{animation:pop .25s ease-out}
+.tile.lost{color:var(--miss)}
+.word.won .tile{color:var(--leaf);border-bottom-color:var(--leaf)}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.status{min-height:2.6em;text-align:center;font-weight:700;font-size:1.05rem;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.status .good{color:var(--leaf)} .status .bad{color:var(--miss)}
+.kbd{display:flex;flex-direction:column;gap:7px;align-items:center;user-select:none}
+.krow{display:flex;gap:6px;justify-content:center;width:100%}
+.key{flex:0 1 2.9rem;min-width:0;height:3rem;border-radius:9px;border:1px solid var(--line);background:var(--keybg);
+  font-family:var(--display);font-weight:700;font-size:1.15rem;text-transform:uppercase;transition:background .15s,transform .05s}
+.key:hover:not(:disabled){border-color:var(--leaf)}
+.key:active:not(:disabled){transform:scale(.94)}
+.key.hit{background:var(--leaf);border-color:var(--leaf);color:var(--panel)}
+.key.miss{background:var(--miss-soft);border-color:var(--miss-soft);color:var(--miss);opacity:.8}
+.key:disabled{cursor:default}
+@media (max-width:420px){.krow{gap:4px}.key{height:2.7rem;font-size:1rem;border-radius:7px}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.foot{color:var(--muted);font-size:.82rem;text-align:center}
+/* overlays */
+.ov{position:fixed;inset:0;background:color-mix(in srgb,var(--ink) 45%,transparent);display:flex;align-items:center;justify-content:center;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:20}
+.card{background:var(--panel);border-radius:18px;padding:20px;max-width:620px;width:100%;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:14px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.card h2{font-family:var(--display);font-weight:800;margin:0;font-size:1.5rem}
+.card h3{font-family:var(--display);font-weight:700;margin:0;font-size:1.05rem}
+.opts{display:flex;flex-direction:column;gap:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1.5px solid var(--line);background:var(--keybg);border-radius:10px;padding:8px 12px;font-weight:700;flex:1 1 150px;text-align:left}
+.seg button small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.seg button[aria-pressed="true"]{border-color:var(--leaf);background:color-mix(in srgb,var(--leaf) 14%,var(--panel))}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat.c b{color:var(--water)}
+.stat{background:var(--keybg);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:1.9rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.stat.s b{color:var(--leaf)} .stat.m b{color:var(--miss)}
+.bar{height:12px;border-radius:99px;background:var(--miss-soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--leaf);border-radius:99px}
+.chs{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:.92rem;font-variant-numeric:tabular-nums}
+.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:.92rem}
+.hist li{display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:6px;padding:5px 8px;border-radius:8px;background:var(--keybg)}
+.hist li .i{font-weight:800}
+.hist li.ok .i{color:var(--leaf)} .hist li.no .i{color:var(--miss)} .hist li.sk .i{color:var(--muted)}
+.hist li b{font-family:var(--display)}
+.hist li span{color:var(--muted)}
+.empty{color:var(--muted)}
+.leaf{transform-box:fill-box;transform-origin:var(--ox) 50%;transition:transform .8s ease-in,opacity .8s ease-in}
+.leaf.gone{opacity:0;transform:translate(var(--dx),70px) rotate(var(--rot))}
+#stemG{transform-origin:130px 250px;transition:transform 1s ease}
+.wilt #stemG{transform:rotate(14deg)}
+.wilt .stemc{stroke:var(--soil)}
+#bloom{transform-origin:130px 62px;transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.bloomed #bloom{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1 id="gameTitle">Hangman</h1>
+      <div class="sub" id="subtitle"></div>
+    </div>
+    <div class="hbtns">
+      <span class="tally" id="tally" aria-live="polite">Solved <b>0</b> of 0</span>
+      <button class="btn report" id="repBtn" type="button">Report card</button>
+      <button class="btn" id="setBtn" type="button">Change words</button>
+      <button class="btn" id="hdrReset" type="button">Reset</button>
+    </div>
+  </header>
+  <div class="resetbar" id="resetBar" hidden>
+    <span>Reset clears this report card and starts a fresh round of words. Are you sure?</span>
+    <button class="btn" id="hdrResetNo" type="button">Cancel</button>
+    <button class="btn primary danger" id="hdrResetYes" type="button">Yes, reset</button>
+  </div>
+
+  <main class="game">
+    <section class="bench" aria-label="Seedling: lives left">
+      <svg viewBox="0 0 260 300" id="plant" role="img" aria-label="A seedling with leaves">
+        <ellipse cx="130" cy="286" rx="90" ry="8" fill="var(--line)"></ellipse>
+        <path d="M78 240 H182 L170 286 H90 Z" fill="var(--pot)"></path>
+        <rect x="70" y="230" width="120" height="16" rx="4" fill="var(--pot)"></rect>
+        <ellipse cx="130" cy="232" rx="54" ry="5" fill="var(--soil)"></ellipse>
+        <g id="stemG">
+          <path class="stemc" d="M130 232 C126 190 136 150 128 110 C124 90 130 75 130 64" stroke="var(--leaf-dark)" stroke-width="6" fill="none" stroke-linecap="round"></path>
+          <g id="leaves"></g>
+          <g id="bud"><ellipse cx="130" cy="60" rx="8" ry="11" fill="var(--leaf)"></ellipse></g>
+          <g id="bloom"></g>
+        </g>
+      </svg>
+      <div class="lives" id="lives">7 leaves left<small>Each wrong letter drops a leaf</small></div>
+    </section>
+
+    <section class="play">
+      <div class="clue">
+        <div class="tags" id="tags"></div>
+        <div class="lab">Clue</div>
+        <button class="cluebtn" id="clueBtn" type="button">Show the clue <small>(press ? on a keyboard)</small></button>
+        <p id="clue" hidden>Loading…</p>
+      </div>
+      <div class="word" id="word" aria-live="polite"></div>
+      <div class="status" id="status"></div>
+      <div class="kbd" id="kbd"></div>
+      <div class="tools">
+        <button class="btn" id="hintBtn" type="button">Show a letter (costs a leaf)</button>
+        <button class="btn" id="skipBtn" type="button">Skip word</button>
+        <button class="btn primary" id="nextBtn" type="button" hidden>Next word (Enter)</button>
+      </div>
+      <div class="foot">Try it without the clue first. Type on your keyboard or tap the letters. Your progress stays on this device.</div>
+    </section>
+  </main>
+</div>
+
+<div class="ov" id="setOv" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="setH">
+    <h2 id="setH">Choose your words</h2>
+    <div class="opts" id="optCh">
+      <h3 id="segChH">Chapter</h3>
+      <div class="seg" id="segCh"></div>
+    </div>
+    <div class="opts" id="optSet">
+      <h3>Word list</h3>
+      <div class="seg" id="segSet">
+        <button type="button" data-v="k" id="setk"><span id="setkName">Key terms</span><small>Only the words marked K in the word list</small></button>
+        <button type="button" data-v="a" id="seta">All words<small>Key terms plus other important words</small></button>
+      </div>
+    </div>
+    <p class="empty" id="setCount"></p>
+    <p class="empty" id="setWarn" hidden></p>
+    <div class="row">
+      <button class="btn" id="setCancel" type="button">Cancel</button>
+      <button class="btn primary" id="setGo" type="button">Start</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="repOv" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="repH">
+    <h2 id="repH">Report card</h2>
+    <div class="stats">
+      <div class="stat"><b id="rAsked">0</b><span>Words asked</span></div>
+      <div class="stat s"><b id="rSolved">0</b><span>Solved</span></div>
+      <div class="stat m"><b id="rMissed">0</b><span>Not solved</span></div>
+      <div class="stat s"><b id="rNoClue">0</b><span>Solved with no clue</span></div>
+      <div class="stat c"><b id="rClue">0</b><span>Solved with the clue</span></div>
+      <div class="stat"><b id="rStreak">0</b><span>Best streak</span></div>
+    </div>
+    <div>
+      <div class="bar"><i id="rBar" style="width:0%"></i></div>
+      <p style="margin:6px 0 0" id="rPct"></p>
+    </div>
+    <div class="chs" id="rChs"></div>
+    <h3>Words to revise</h3>
+    <ul class="hist" id="rRevise"></ul>
+    <h3>Every word so far</h3>
+    <ul class="hist" id="rHist"></ul>
+    <div class="row">
+      <button class="btn" id="resetBtn" type="button">Start a new report card</button>
+      <button class="btn primary" id="repClose" type="button">Back to the game</button>
+    </div>
+    <div class="row" id="resetConfirm" hidden>
+      <span style="flex:1 1 200px;align-self:center">Clear every score and start again?</span>
+      <button class="btn" id="resetNo" type="button">Keep my scores</button>
+      <button class="btn primary" id="resetYes" type="button" style="background:var(--miss);border-color:var(--miss)">Clear scores</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- read the settings and word list from the top of the file ----
+const GROUPS = (GAME.groups || []).map(g => ({id: String(g.id).trim(), name: g.name || String(g.id), about: g.about || ''}));
+const BAD_LINES = [];
+const WORDS = [];
+document.getElementById('wordList').textContent.split(/\r?\n/).forEach((line, n) => {
+  const s = line.trim();
+  if(!s || s.startsWith('#')) return;
+  const p = s.split('|').map(v => v.trim());
+  const [g, k, w] = p, c = p.slice(3).join(' | ');
+  if(p.length < 4 || !w || !c || !/^[A-Za-z][A-Za-z '\-]*$/.test(w)){ BAD_LINES.push(n + 1); return; }
+  if(!GROUPS.some(x => x.id === g)) GROUPS.push({id: g, name: (GAME.groupWord || 'Group') + ' ' + g, about: ''});
+  WORDS.push({g, k: /^k/i.test(k) ? 1 : 0, w: w.replace(/\s+/g, ' '), c});
+});
+const HAS_KEYS = WORDS.some(x => x.k);
+const MAX = Math.max(3, Math.min(7, Math.round(GAME.lives) || 7));
+const SAVE = GAME.saveName || 'hangman';
+const $ = id => document.getElementById(id);
+const gName = id => (GROUPS.find(x => x.id === id) || {name: id}).name;
+document.getElementById('gameTitle').textContent = GAME.title || 'Hangman';
+
+// leaf positions: [x, y, side(-1 left / 1 right), rotation]
+const LEAVES = [[128,205,-1],[130,190,1],[132,165,-1],[131,148,1],[128,124,-1],[127,104,1],[129,84,-1]];
+
+let S = null; // state
+
+function fresh(settings){
+  return {v:2, settings: settings || {g:'all', set:'a'}, deck:[], pos:0, cur:null, guessed:[], misses:0, done:null,
+          stats:{asked:0, solved:0, missed:0, skipped:0, streak:0, best:0, g:{}}, hist:[]};
+}
+function load(){
+  try{ const raw = localStorage.getItem(SAVE); if(raw){ const o = JSON.parse(raw); if(o && o.stats){
+    if(o.v !== 2){ // saved by an older version of this page
+      o.v = 2; o.settings = {g: o.settings && o.settings.ch && o.settings.ch !== 'b' ? o.settings.ch : 'all', set: (o.settings && o.settings.set) || 'a'};
+      o.stats.g = o.stats.ch || {}; delete o.stats.ch;
+    }
+    return o; } } }catch(e){}
+  return null;
+}
+function save(){ try{ localStorage.setItem(SAVE, JSON.stringify(S)); }catch(e){} }
+
+function pool(settings){
+  const seen = new Set(), out = [];
+  WORDS.forEach((x,i) => {
+    if(settings.g !== 'all' && x.g !== settings.g) return;
+    if(HAS_KEYS && settings.set === 'k' && !x.k) return;
+    const key = x.w.toLowerCase();
+    if(seen.has(key)) return; seen.add(key); out.push(i);
+  });
+  return out;
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function newDeck(){ S.deck = shuffle(pool(S.settings)); S.pos = 0; }
+
+function nextWord(){
+  if(!S.deck.length || S.pos >= S.deck.length){ newDeck(); }
+  S.cur = S.deck[S.pos++]; S.guessed = []; S.misses = 0; S.done = null; S.clue = false; S.shown = 0;
+  save(); render(true);
+}
+
+const letters = w => w.toLowerCase().replace(/[^a-z]/g,'');
+function solvedNow(){ const L = new Set(letters(WORDS[S.cur].w)); return [...L].every(c => S.guessed.includes(c)); }
+
+function guess(c){
+  if(S.done || S.cur == null || S.guessed.includes(c)) return;
+  S.guessed.push(c);
+  const w = WORDS[S.cur].w.toLowerCase();
+  if(!w.includes(c)) S.misses++;
+  check(); save(); render(false, c);
+}
+function check(){
+  if(solvedNow()) finish('ok');
+  else if(S.misses >= MAX) finish('no');
+}
+function finish(result){
+  S.done = result;
+  const x = WORDS[S.cur], st = S.stats;
+  const gs = st.g[x.g] || (st.g[x.g] = [0,0]);
+  st.asked++; gs[0]++;
+  if(result === 'ok'){ st.solved++; gs[1]++; st.streak++; st.best = Math.max(st.best, st.streak);
+    if(S.clue) st.solvedClue = (st.solvedClue||0) + 1; else st.solvedNoClue = (st.solvedNoClue||0) + 1; }
+  else { st.streak = 0; if(result === 'no') st.missed++; else st.skipped++; }
+  S.hist.push({i:S.cur, r:result, m:S.misses, c:!!S.clue, s:S.shown||0});
+}
+function hint(){
+  if(S.done || S.misses >= MAX - 1) return;
+  const L = [...new Set(letters(WORDS[S.cur].w))].filter(c => !S.guessed.includes(c));
+  if(!L.length) return;
+  const c = L[Math.floor(Math.random()*L.length)];
+  S.guessed.push(c); S.misses++; S.shown = (S.shown||0) + 1;
+  check(); save(); render(false);
+}
+function showClue(){ if(S.cur == null || S.clue || S.done) return; S.clue = true; save(); render(false); }
+function skip(){ if(S.done) return; finish('sk'); save(); render(false); }
+
+// ---------- drawing ----------
+function drawPlant(){
+  const g = $('leaves'); g.innerHTML = '';
+  LEAVES.slice(0, MAX).forEach(([x,y,side],i) => {
+    const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+    const len = 58 - i*3, tip = x + side*len;
+    p.setAttribute('d', `M${x} ${y} C${x+side*len*0.35} ${y-24} ${tip-side*8} ${y-20} ${tip} ${y-6} C${tip-side*10} ${y+10} ${x+side*len*0.3} ${y+10} ${x} ${y} Z`);
+    p.setAttribute('fill','var(--leaf)');
+    p.setAttribute('class','leaf'); p.id = 'leaf'+i;
+    p.style.setProperty('--ox', side < 0 ? '100%' : '0%');
+    p.style.setProperty('--dx', (side*30)+'px');
+    p.style.setProperty('--rot', (side*70)+'deg');
+    g.appendChild(p);
+    const v = document.createElementNS('http://www.w3.org/2000/svg','path');
+    v.setAttribute('d', `M${x} ${y} Q${x+side*len*0.5} ${y-12} ${tip-side*4} ${y-7}`);
+    v.setAttribute('stroke','var(--leaf-dark)'); v.setAttribute('stroke-width','1.5'); v.setAttribute('fill','none');
+    v.setAttribute('class','leaf'); v.dataset.of = i;
+    v.style.cssText = p.style.cssText;
+    g.appendChild(v);
+  });
+  const b = $('bloom'); b.innerHTML = '';
+  for(let k=0;k<8;k++){
+    const e = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+    e.setAttribute('cx',130); e.setAttribute('cy',44); e.setAttribute('rx',8); e.setAttribute('ry',17);
+    e.setAttribute('fill','var(--sun)'); e.setAttribute('transform',`rotate(${k*45} 130 62)`);
+    b.appendChild(e);
+  }
+  const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx',130); c.setAttribute('cy',62); c.setAttribute('r',10); c.setAttribute('fill','var(--soil)');
+  b.appendChild(c);
+}
+function updatePlant(){
+  const svg = $('plant');
+  for(let i=0;i<MAX;i++){
+    const gone = i < S.misses;
+    document.querySelectorAll(`#leaf${i}, [data-of="${i}"]`).forEach(el => el.classList.toggle('gone', gone));
+  }
+  svg.classList.toggle('wilt', S.done === 'no');
+  svg.classList.toggle('bloomed', S.done === 'ok');
+  const left = MAX - S.misses;
+  $('lives').innerHTML = `${left} ${left===1?'leaf':'leaves'} left<small>Each wrong letter drops a leaf</small>`;
+  svg.setAttribute('aria-label', `A seedling with ${left} leaves left`);
+}
+
+const ROWS = ['qwertyuiop','asdfghjkl','zxcvbnm'];
+function buildKbd(){
+  const k = $('kbd'); k.innerHTML = '';
+  ROWS.forEach(r => {
+    const row = document.createElement('div'); row.className = 'krow';
+    [...r].forEach(c => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'key'; b.textContent = c; b.id = 'k-'+c;
+      b.setAttribute('aria-label', 'Letter '+c.toUpperCase());
+      b.addEventListener('click', () => guess(c));
+      row.appendChild(b);
+    });
+    k.appendChild(row);
+  });
+}
+
+function esc(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function render(newWord, justGuessed){
+  const x = WORDS[S.cur];
+  $('clue').textContent = x.c;
+  const clueOpen = !!S.clue || !!S.done;
+  $('clue').hidden = !clueOpen; $('clueBtn').hidden = clueOpen;
+  const tags = GROUPS.length > 1 ? [`<span class="tag">${esc(gName(x.g))}</span>`] : [];
+  if(x.k) tags.push(`<span class="tag kt">${esc(GAME.keyTermLabel || 'Key term')}</span>`);
+  const nw = x.w.split(' ').length;
+  if(nw > 1) tags.push(`<span class="tag">${nw} words</span>`);
+  $('tags').innerHTML = tags.join('');
+
+  const parts = x.w.split(' ');
+  const n = Math.max(...parts.map(p => p.length));
+  const wd = $('word'); wd.innerHTML = ''; wd.classList.toggle('won', S.done === 'ok');
+  parts.forEach(p => {
+    const g = document.createElement('div'); g.className = 'wgrp';
+    [...p].forEach(ch => {
+      const t = document.createElement('div'); t.className = 'tile'; t.style.setProperty('--n', n);
+      const lc = ch.toLowerCase();
+      if(!/[a-z]/.test(lc)){ t.classList.add('punct'); t.textContent = ch; }
+      else if(S.guessed.includes(lc)){ t.textContent = ch; if(justGuessed === lc) t.classList.add('show'); }
+      else if(S.done){ t.textContent = ch; t.classList.add('lost'); }
+      else t.textContent = '';
+      g.appendChild(t);
+    });
+    wd.appendChild(g);
+  });
+  wd.setAttribute('aria-label', 'Word: ' + [...x.w].map(ch => /[a-z]/i.test(ch) ? (S.guessed.includes(ch.toLowerCase()) || S.done ? ch : 'blank') : (ch===' ' ? 'space' : ch)).join(' '));
+
+  const w = x.w.toLowerCase();
+  ROWS.join('').split('').forEach(c => {
+    const b = $('k-'+c); const g = S.guessed.includes(c);
+    b.className = 'key' + (g ? (w.includes(c) ? ' hit' : ' miss') : '');
+    b.disabled = g || !!S.done;
+  });
+
+  const st = $('status');
+  if(S.done === 'ok') st.innerHTML = `<span class="good">Solved! The seedling flowers.</span>`;
+  else if(S.done === 'no') st.innerHTML = `<span class="bad">Out of leaves. The answer was <b>${esc(x.w)}</b>.</span>`;
+  else if(S.done === 'sk') st.innerHTML = `<span>Skipped. The answer was <b>${esc(x.w)}</b>.</span>`;
+  else st.innerHTML = '';
+
+  $('hintBtn').hidden = $('skipBtn').hidden = !!S.done;
+  $('hintBtn').disabled = S.misses >= MAX - 1;
+  $('nextBtn').hidden = !S.done;
+  if(S.done && !newWord) $('nextBtn').focus();
+
+  updatePlant();
+  updateTally();
+}
+function updateTally(){
+  $('tally').innerHTML = `Solved <b>${S.stats.solved}</b> of ${S.stats.asked}`;
+  const bits = [GAME.subtitle || ''];
+  if(GROUPS.length > 1) bits.push(S.settings.g === 'all' ? 'all ' + (GAME.groupWord || 'group').toLowerCase() + 's' : gName(S.settings.g));
+  if(HAS_KEYS) bits.push(S.settings.set === 'k' ? (GAME.keyTermLabel || 'Key term').toLowerCase() + 's only' : 'all words');
+  bits.push(`${Math.max(0, S.deck.length - S.pos)} left in this round`);
+  $('subtitle').textContent = bits.filter(Boolean).join(' · ');
+}
+
+// ---------- report card ----------
+function openReport(){
+  const st = S.stats;
+  $('rAsked').textContent = st.asked; $('rSolved').textContent = st.solved;
+  $('rMissed').textContent = st.missed + st.skipped; $('rStreak').textContent = st.best;
+  $('rNoClue').textContent = st.solvedNoClue||0; $('rClue').textContent = st.solvedClue||0;
+  const pct = st.asked ? Math.round(100*st.solved/st.asked) : 0;
+  $('rBar').style.width = pct + '%';
+  $('rPct').textContent = st.asked ? `${pct}% solved` + ((st.solvedNoClue||0) + (st.solvedClue||0) ? ` · ${st.solvedNoClue||0} without the clue, ${st.solvedClue||0} with it` : '') + (st.skipped ? ` · ${st.skipped} skipped, ${st.missed} ran out of leaves` : '') : 'No words finished yet. Solve one and come back.';
+  $('rChs').hidden = GROUPS.length < 2;
+  $('rChs').innerHTML = GROUPS.map(g => {
+    const [a,s] = st.g[g.id] || [0,0]; const p = a ? Math.round(100*s/a) : 0;
+    return `<b>${esc(g.name)}</b><div class="bar"><i style="width:${p}%"></i></div><span>${s} of ${a}</span>`;
+  }).join('');
+  const li = h => { const x = WORDS[h.i] || {w:'(word removed)', c:''}; const ic = h.r==='ok'?'✓':(h.r==='no'?'✗':'–');
+    const cls = h.r==='ok'?'ok':(h.r==='no'?'no':'sk');
+    let tg = '';
+    if(h.c === true) tg += '<span class="htag wc">clue used</span>';
+    else if(h.c === false && h.r === 'ok') tg += '<span class="htag nc">no clue</span>';
+    if(h.s) tg += `<span class="htag wl">${h.s} letter${h.s>1?'s':''} shown</span>`;
+    return `<li class="${cls}"><span class="i">${ic}</span><div><b>${esc(x.w)}</b>${tg} <span>· ${esc(x.c)}</span></div></li>`; };
+  const rev = S.hist.filter(h => h.r !== 'ok');
+  const seen = new Set();
+  const revU = rev.filter(h => !seen.has(h.i) && seen.add(h.i));
+  $('rRevise').innerHTML = revU.length ? revU.slice().reverse().map(li).join('') : '<li class="ok"><span class="i">✓</span><div>Nothing to revise yet.</div></li>';
+  $('rHist').innerHTML = S.hist.length ? S.hist.slice().reverse().map(li).join('') : '<li class="sk"><span class="i">–</span><div>No words yet.</div></li>';
+  $('resetConfirm').hidden = true;
+  $('repOv').hidden = false; $('repClose').focus();
+}
+
+// ---------- settings ----------
+let pend = null;
+function openSettings(first){
+  pend = {...S.settings};
+  $('setCancel').hidden = !!first;
+  syncSeg(); $('setOv').hidden = false; $('setGo').focus();
+}
+function syncSeg(){
+  document.querySelectorAll('#segCh button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pend.g));
+  document.querySelectorAll('#segSet button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pend.set));
+  $('setCount').textContent = `${pool(pend).length} words in this list. Scores on your report card carry over.`;
+}
+// build the group buttons from GAME.groups
+(function(){
+  const seg = $('segCh');
+  const opts = GROUPS.map(g => ({v: g.id, name: g.name, about: g.about}));
+  opts.push({v: 'all', name: 'All ' + (GAME.groupWord || 'group').toLowerCase() + 's', about: 'Everything mixed together'});
+  opts.forEach(o => {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.v = o.v; b.id = 'grp-' + o.v.replace(/\W/g, '_');
+    b.textContent = o.name; if(o.about){ const sm = document.createElement('small'); sm.textContent = o.about; b.appendChild(sm); }
+    b.addEventListener('click', () => { pend.g = o.v; syncSeg(); });
+    seg.appendChild(b);
+  });
+  $('segChH').textContent = GAME.groupWord || 'Group';
+  $('optCh').hidden = GROUPS.length < 2;
+  $('optSet').hidden = !HAS_KEYS;
+  $('setkName').textContent = (GAME.keyTermLabel || 'Key term') + 's';
+  if(BAD_LINES.length){ $('setWarn').hidden = false;
+    $('setWarn').textContent = `Teacher note: ${BAD_LINES.length} line${BAD_LINES.length>1?'s':''} of the word list could not be read (line ${BAD_LINES.slice(0,8).join(', ')}${BAD_LINES.length>8?'…':''}). Check the format: group | K or - | answer | clue.`; }
+})();
+document.querySelectorAll('#segSet button').forEach(b => b.addEventListener('click', () => { pend.set = b.dataset.v; syncSeg(); }));
+$('setGo').addEventListener('click', () => {
+  const changed = pend.g !== S.settings.g || pend.set !== S.settings.set || S.cur == null;
+  S.settings = pend; $('setOv').hidden = true;
+  if(changed){ newDeck(); nextWord(); } else { save(); render(false); }
+});
+$('setCancel').addEventListener('click', () => { $('setOv').hidden = true; });
+
+$('repBtn').addEventListener('click', openReport);
+$('repClose').addEventListener('click', () => { $('repOv').hidden = true; });
+$('resetBtn').addEventListener('click', () => { $('resetConfirm').hidden = false; $('resetNo').focus(); });
+$('resetNo').addEventListener('click', () => { $('resetConfirm').hidden = true; });
+function resetAll(){ const set = S.settings; S = fresh(set); newDeck(); nextWord(); $('repOv').hidden = true; $('resetBar').hidden = true; }
+$('resetYes').addEventListener('click', resetAll);
+$('hdrReset').addEventListener('click', () => { $('resetBar').hidden = false; $('hdrResetNo').focus(); });
+$('hdrResetNo').addEventListener('click', () => { $('resetBar').hidden = true; });
+$('hdrResetYes').addEventListener('click', resetAll);
+$('setBtn').addEventListener('click', () => openSettings(false));
+$('hintBtn').addEventListener('click', hint);
+$('clueBtn').addEventListener('click', showClue);
+$('skipBtn').addEventListener('click', skip);
+$('nextBtn').addEventListener('click', nextWord);
+
+document.addEventListener('keydown', e => {
+  if(e.ctrlKey || e.metaKey || e.altKey) return;
+  if(!$('setOv').hidden || !$('repOv').hidden){
+    if(e.key === 'Escape'){ if(!$('repOv').hidden) $('repOv').hidden = true; else if(!$('setCancel').hidden) $('setOv').hidden = true; }
+    return;
+  }
+  const k = e.key.toLowerCase();
+  if(/^[a-z]$/.test(k)){ e.preventDefault(); guess(k); }
+  else if(e.key === '?'){ e.preventDefault(); showClue(); }
+  else if(e.key === 'Enter' && S.done){ e.preventDefault(); nextWord(); }
+});
+
+function start(data){
+  drawPlant(); buildKbd();
+  S = (data && data.S) || load();
+  if(S && S.settings && S.settings.g !== 'all' && !GROUPS.some(g => g.id === S.settings.g)) S.settings.g = 'all';
+  if(S && S.cur != null && WORDS[S.cur]){ render(true); }
+  else { S = fresh(); newDeck(); S.cur = null; openSettings(true); S.cur = S.deck[0]; render(true); S.cur = null; }
+}
+window.claude?.hot?.snapshot?.(() => ({S}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
